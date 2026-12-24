@@ -30,6 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Felipa&display=swap">
+  <!-- digits only: Fell's 0 and 1 look like the letters o and I, which made the email address easy to misread -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&text=0123456789&display=swap">
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
@@ -238,13 +240,13 @@
       </ul>
     </section>
 
-    <section class="sec sec-wide" aria-labelledby="path-h">
+    <section class="sec sec-wide" id="path" aria-labelledby="path-h">
       <h2 id="path-h">Path</h2>
     </section>
     <!-- the path map is a parchment scroll: the sheet slides out from under a window while the roll travels (src/scroll.ts) -->
     <div class="scroll">
     <div class="scroll-reveal"><div class="scroll-inner">
-    <figure class="plate" id="path" aria-labelledby="figcap">
+    <figure class="plate" aria-labelledby="figcap">
       <div class="plate-head">
         <span>The path so far</span>
         <span class="legend" aria-hidden="true">

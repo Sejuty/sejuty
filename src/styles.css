@@ -9,9 +9,10 @@
   --scroll-thumb: var(--paper-deep);
   /* All three are IM Fell: digitised from the type John Fell gave Oxford in the 1680s, keeping the ink spread and
      uneven bite of the letterpress. None has a bold; the browser thickens it where <b> asks, which reads as heavier ink */
-  --display: 'IM Fell English', Georgia, serif; /* headings and map labels */
-  --serif: 'IM Fell English', Georgia, 'Times New Roman', serif; /* body: the same cut, rougher than Fell's tidier Pica */
-  --mono: 'IM Fell English SC', Georgia, serif; /* small labels, set in caps like the lettering on an old map */
+  /* EB Garamond is loaded for the digits 0-9 only (see industry/index.html); every other character falls through to Fell */
+  --display: 'EB Garamond', 'IM Fell English', Georgia, serif; /* headings and map labels */
+  --serif: 'EB Garamond', 'IM Fell English', Georgia, 'Times New Roman', serif; /* body: the same cut, rougher than Fell's tidier Pica */
+  --mono: 'EB Garamond', 'IM Fell English SC', Georgia, serif; /* small labels, set in caps like the lettering on an old map */
   --hand: 'Felipa', 'IM Fell English', Georgia, serif; /* Fig. 1's lettering: a chancery hand, as if inked onto the map by pen */
 }
 /* Dark: the same sheet read by lamplight.
@@ -64,7 +65,7 @@ html { scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
 header.top {
   display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center;
   padding-block: max(20px, env(safe-area-inset-top, 0px)) 20px; border-bottom: 1px solid var(--hairline);
-  font: 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+  font: 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
 }
 header.top nav:not(.switch) { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; }
 /* 16px icon in a 44px hit area; negative margins cancel the padding so the header's height and gaps are unchanged */
@@ -85,7 +86,7 @@ header.top a:hover { color: var(--sepia); }
 
 /* Every block shares the map's left and right edges; wide screens use columns instead of over-long lines. */
 .title { padding-block: 56px 32px; }
-.eyebrow { font: 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 18px; }
+.eyebrow { font: 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 18px; }
 h1 { font: 400 clamp(44px, 8vw, 76px)/1 var(--display); letter-spacing: -.02em; margin: 0 0 20px; text-wrap: balance; }
 h1 em { color: var(--sepia); }
 .abstract { margin: 0; color: var(--ink-soft); font-size: clamp(17px, 1.7vw, 20px); }
@@ -216,7 +217,7 @@ figure.plate {
 .plate-head {
   display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap;
   padding: 12px 16px; border-bottom: 1px solid var(--hairline);
-  font: 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
+  font: 13px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
 }
 .plate-head > span:first-child { align-self: center; padding: 3px 12px; font: italic 15px var(--display); letter-spacing: .04em;
   text-transform: none; color: var(--ink); border: 1px solid var(--ink-soft); outline: 1px solid var(--ink-soft); outline-offset: 2px; }
@@ -243,7 +244,7 @@ figure.plate {
 #map { text-shadow: none; /* labels carry a paper-coloured halo the shadow would smudge */ display: block; width: calc(100% - 16px); margin: 0 8px; height: 324px; user-select: none; -webkit-user-select: none; }
 aside.detail { border-top: 1px solid var(--hairline); box-shadow: inset 4px 0 0 var(--sepia); padding: 22px 24px 24px 28px; min-width: 0; scroll-margin-bottom: 16px; }
 aside.detail p.hint { margin: 0; font-style: italic; color: var(--ink-faint); }
-aside.detail .k { font: 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px; }
+aside.detail .k { font: 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px; }
 aside.detail h3 { font: 24px/1.15 var(--display); margin: 0 0 10px; text-wrap: balance; }
 aside.detail p { margin: 0 0 14px; font-size: 16px; color: var(--ink); }
 :is(aside.detail, .work) ul.pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; color: var(--ink-soft); }
@@ -358,7 +359,7 @@ section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
 .featured .also { font-size: 15px; color: var(--ink-soft); }
 .swap { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
 .swap :is(th, td) { width: 50%; padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px dotted var(--hairline); }
-.swap th, .groups :is(h3, h4) { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.swap th, .groups :is(h3, h4) { font: 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 .swap td:first-child { color: var(--ink-soft); }
 .swap td:last-child { position: relative; padding: 9px 0 9px 26px; }
 .swap th:last-child { padding-left: 26px; }
@@ -369,7 +370,7 @@ section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
 .work h3 { font: 26px/1.15 var(--display); margin: 0; }
 .work h3 span { display: block; font-style: italic; font-size: .7em; line-height: 1.4; color: var(--ink-soft); }
 .work p { margin: 0; }
-.work .when { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.work .when { font: 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 /* more work: one line per project that opens */
 .row { border-top: 1px solid var(--hairline); }
 .row:last-child { border-bottom: 1px solid var(--hairline); }
@@ -401,7 +402,7 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .run li:not(:last-child)::after { content: '\00b7' / ''; margin-left: .45em; color: var(--sepia); font-weight: 600; }
 .groups p { margin: 0; }
 #contact p { overflow-wrap: anywhere; }
-.note { font: 12px/1.5 var(--mono); color: var(--ink-faint); margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 14px; }
+.note { font: 13px/1.5 var(--mono); color: var(--ink-faint); margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 14px; }
 
 /* Keep this query in sync with VERTICAL_QUERY in src/map.ts */
 @media (max-width: 760px) {
@@ -440,6 +441,11 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
   /* header: name and theme button share the first line, the section links wrap below */
   header.top nav:not(.switch) { order: 1; margin-left: 0; }
   .switch { margin-left: auto; }
+  /* tighter, so the name, switch and theme button stay on one line down to 360px */
+  header.top { column-gap: 12px; letter-spacing: .02em; }
+  header.top .switch a { padding-inline: 8px; }
+  :is(.eyebrow, .plate-head) { letter-spacing: .04em; }
+  .legend { column-gap: 12px; }
   .index { gap: 16px; }
   .index > div { grid-template-columns: minmax(0, 1fr); }
   .index dt { margin-bottom: 2px; padding-right: 0; }
