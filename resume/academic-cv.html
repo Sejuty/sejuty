@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Academic CV source. Rebuild public/academic-cv.pdf with `npm run cv:academic`. Styles are shared with cv.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nishat Tafannum — Academic CV</title>
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<header>
+  <h1>NISHAT TAFANNUM</h1>
+  <div class="contact"><span>Dhaka, Bangladesh</span><span><a href="mailto:nishat.tafannum00@gmail.com">nishat.tafannum00@gmail.com</a></span><span>+880 1991954786</span><span><a href="https://linkedin.com/in/nishat-tafannum">linkedin.com/in/nishat-tafannum</a></span><span><a href="https://github.com/Sejuty">github.com/Sejuty</a></span><span><a href="https://huggingface.co/author00">huggingface.co/author00</a></span><span><a href="https://sejuty.github.io/sejuty/">sejuty.github.io/sejuty</a></span></div>
+</header>
+
+<h2>Research Interests</h2>
+<p class="summary">Reliable machine learning under damaged, shifted or scarce data; fairness and bias in models and datasets; choosing models by calibration, cost and explanations as well as accuracy; Bangla and other low-resource languages.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="head"><span><b>B.Sc. in Software Engineering</b></span><span class="dates">2019 – 2024</span></div>
+  <div class="sub">Shahjalal University of Science and Technology (SUST), Bangladesh</div>
+  <ul>
+    <li><b>CGPA 3.77 / 4.00</b>, one of 3 students out of 51 with grade A</li>
+    <li>Thesis (A+): a Bangla gender-bias dataset of 11,000+ entries with BanglaBERT benchmarks. Supervisor: Prof. Md. Shahidur Rahman</li>
+    <li>Coursework (A+): Machine Learning, Artificial Intelligence, Introduction to Data Science, Algorithm Design, Numerical Analysis, Computer Graphics and Image Processing</li>
+  </ul>
+</div>
+
+<h2>Publication</h2>
+<div class="entry">Md. Raisul Islam Aupi, <b>Nishat Tafannum</b>, Md. Shahidur Rahman, Kh Mahmudul Hassan, Naimur Rahman. 2025. <a href="https://aclanthology.org/2025.gebnlp-1.10/">WoNBias: A Dataset for Classifying Bias &amp; Prejudice Against Women in Bengali Text</a>. In <i>Proceedings of the 6th Workshop on Gender Bias in Natural Language Processing (GeBNLP)</i>, pages 105–110, Vienna, Austria. Association for Computational Linguistics.</div>
+
+<h2>Submitted and Unpublished Work</h2>
+<div class="entry">M. Anisujjaman, <b>N. Tafannum</b>, B. Ghosh, M. S. Haque, T. Islam. 2026. Multimodal Semantic Image Clustering through Adaptive Fusion of Visual and Textual Representations. <i>Submitted to a conference.</i></div>
+<div class="entry"><b>N. Tafannum</b>. 2026. <a href="https://github.com/Sejuty/accused-by-default/blob/main/paper/accused_by_default_acm.pdf">Accused by Default: Choosing AI-Text Detectors When False Accusations, Cost and Explanations Matter</a>. <i>Manuscript.</i></div>
+
+<h2>Research Projects</h2>
+<div class="entry">
+  <div class="head"><span><b>Accused by Default – Choosing AI-Text Detectors</b></span><span class="dates">Aug 2026 – Dec 2026</span></div>
+  <div class="sub">Python, scikit-learn, XGBoost, PyTorch, Hugging Face, LIME · <a href="https://github.com/Sejuty/accused-by-default">github.com/Sejuty/accused-by-default</a></div>
+  <ul>
+    <li>Compared 4 detectors on 3,000 texts from the RAID benchmark, with splits grouped by source document so none leaks across splits</li>
+    <li>DistilBERT caught 98.3% of AI texts but falsely accused 18.0% of human authors (classical models 4.7–6.7%); a 7-criteria analysis chose Logistic Regression, which ranked first in 85% of 10,000 draws from the measurement intervals (SMAA-2)</li>
+    <li>On a writing type left out of training, detectors falsely accused up to 77% of human texts; refitting the threshold on 20 human texts brought each to about 5%. Released all 4 detectors</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="head"><span><b>med_rank – Accurate, but for Whom? Choosing a Chest X-Ray Model</b></span><span class="dates">Dec 2026 – Present</span></div>
+  <div class="sub">Python, PyTorch, torchvision, scikit-learn, pytest · <a href="https://github.com/Sejuty/med_rank">github.com/Sejuty/med_rank</a></div>
+  <ul>
+    <li>Detected pleural effusion on NIH ChestX-ray14 (112,120 images, 30,805 patients) with patient-level splits and calibrated thresholds; 7 training runs over 3 models (a linear probe, ResNet-18, ResNet-50), test AUROC 0.731–0.816</li>
+    <li>A hard rule (worst-group sensitivity ≥ 0.85) runs before ranking; the chosen ResNet-18 is the best calibrated, not the highest-AUROC model</li>
+    <li>Released 6 checkpoints with a model card that states the limits (not for clinical use)</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="head"><span><b>Torn Bangla Letters – Recognising Handwritten Letters from Torn Fragments</b></span><span class="dates">Apr 2026 – Dec 2026</span></div>
+  <div class="sub">Python, PyTorch, torchvision, NumPy, SciPy · <a href="https://github.com/Sejuty/torn-bangla-letters">github.com/Sejuty/torn-bangla-letters</a></div>
+  <ul>
+    <li>Built a tear simulator and fixed 2-, 3- and 4-piece test sets for 50 handwritten Bangla letters, with writer-disjoint splits</li>
+    <li>A set model reads 2 / 3 / 4 pieces at 94.7 / 93.7 / 92.3%, matching perfect reassembly, against 95.8% on whole letters; a model trained on whole letters drops to 31.6 / 16.5 / 10.2% on one piece</li>
+    <li>Limits: simulated tears, one seed, one dataset. Released the 5 trained models</li>
+  </ul>
+</div>
+<div class="entry"><b>Other projects</b>
+  <ul>
+    <li><b>Artwork Style Explorer</b> (Nov 2026): CLIP embeddings and k-means on ~10k WikiArt paintings match real art styles far better than raw pixels (ARI 0.189 against 0.019)</li>
+    <li><b>MaskedTales</b> (Nov 2026): research proposal and dry run for separating requested personalization from stereotype in LLM-written children’s stories</li>
+    <li><b>Amar Golpo</b> (Jul 2026): pipeline that turns Bangla PDF books into a structured story corpus, with OCR for scanned pages</li>
+    <li><b>Sigan Language Tools</b> (Jun – Aug 2026): CKY chart parser and two-way translator for a constructed language; 148 backend tests</li>
+  </ul>
+</div>
+
+<h2>Professional Experience</h2>
+<div class="entry">
+  <div class="head"><span><b>Software Engineer L-1 — Vivasoft Limited</b></span><span class="dates">Mar 2024 – Present</span></div>
+  <div class="sub">Dhaka, Bangladesh · Remote delivery for international clients</div>
+  <ul>
+    <li>Initiated and lead a shared UI library used by 3 ad tech platforms, with automated, tested releases</li>
+    <li>Migrated a product’s build from Webpack/Laravel Mix to Vite and Bun, cutting build time by 75%</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="head"><span><b>Associate Software Engineer — Vivasoft Limited</b></span><span class="dates">Feb 2023 – Jul 2023</span></div>
+  <div class="sub">Dhaka, Bangladesh · Left to complete the final year of my B.Sc.</div>
+  <ul>
+    <li>Built reusable React UI components, about 60% of a platform’s shared component library</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Machine Learning:</b> PyTorch, torchvision, scikit-learn, XGBoost, Hugging Face Transformers, OpenCLIP, LIME, NumPy, SciPy, pandas</p>
+  <p><b>Evaluation:</b> TOPSIS, SMAA-2, VIKOR, PROMETHEE II, calibration, bootstrap intervals, corrected t-tests</p>
+  <p><b>Programming &amp; Tools:</b> Python, TypeScript, JavaScript, PHP, Git, Docker, pytest, FastAPI, LaTeX</p>
+  <p><b>Languages:</b> English (IELTS Academic 7.5), Bangla (native)</p>
+</div>
+</body>
+</html>

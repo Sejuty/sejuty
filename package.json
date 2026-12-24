@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "cv": "\"$(command -v google-chrome || echo '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')\" --headless=new --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=public/cv.pdf \"file://$PWD/resume/cv.html\""
+    "cv": "npm run cv:industry && npm run cv:academic",
+    "cv:industry": "\"$(command -v google-chrome || echo '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')\" --headless=new --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=public/cv.pdf \"file://$PWD/resume/cv.html\"",
+    "cv:academic": "\"$(command -v google-chrome || echo '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')\" --headless=new --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=public/academic-cv.pdf \"file://$PWD/resume/academic-cv.html\""
   },
   "devDependencies": {
     "typescript": "~6.0.3",

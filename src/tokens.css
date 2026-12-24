@@ -1,0 +1,31 @@
+/* The colour palette, shared by the academic page (academic.css) and the industry page (styles.css). */
+:root {
+  --paper: #f4ecd8;
+  --paper-deep: #e9dcbb;
+  --plate: #fbf5e4;
+  --ink: #2a2116;
+  --ink-soft: #5b4d38;
+  --ink-faint: #6f6148; /* 5.1:1 on paper; small mono labels need 4.5:1 */
+  --hairline: #d4c49f;
+  --sepia: #7a4a22;
+  --ochre: #c9a46a;
+  --rubric: #a8321e; /* red ink, as old printers used for initials and marks; 5.1:1 on the sheet */
+  --shadow: rgba(60, 40, 10, .45);
+  color-scheme: light;
+}
+/* Ochre and sepia are pulled apart in lightness, not just hue, so they stay distinct for colour-blind readers.
+   data-theme is set by the inline script in each page's <head> (saved choice, else the OS setting). */
+:root[data-theme="dark"] {
+  --paper: #1b1611;
+  --paper-deep: #110d09;
+  --plate: #241d16;
+  --ink: #ede2c8;
+  --ink-soft: #c3b292;
+  --ink-faint: #9a8a6c;
+  --hairline: #3d3226;
+  --sepia: #c4703c;
+  --ochre: #e6cb8f;
+  --rubric: #e8604a; /* 4.6:1 on the dark sheet */
+  --shadow: rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}

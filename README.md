@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://sejuty.github.io/sejuty/"><img src="https://img.shields.io/badge/Portfolio-2b4c7e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+  <a href="https://sejuty.github.io/sejuty/"><img src="https://img.shields.io/badge/Academic-2b4c7e?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Academic portfolio"></a>
+  <a href="https://sejuty.github.io/sejuty/industry/"><img src="https://img.shields.io/badge/Industry-2b4c7e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Industry portfolio"></a>
   <a href="https://sejuty.github.io/sejuty/cv.pdf"><img src="https://img.shields.io/badge/Résumé-6b8fc7?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Résumé"></a>
   <a href="https://linkedin.com/in/nishat-tafannum"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://huggingface.co/author00"><img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
@@ -60,20 +61,20 @@ I build fast, accessible web apps for international AdTech and FinTech teams, an
 <details>
 <summary><b>About this repo</b>: source for my portfolio site</summary>
 
-A static site built with Vite and TypeScript (no framework), served at https://sejuty.github.io/sejuty/.
+A static site built with Vite and TypeScript (no framework), served at https://sejuty.github.io/sejuty/ (academic, the default) and https://sejuty.github.io/sejuty/industry/.
 
 ```sh
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # typecheck + production build to dist/
 npm run preview   # serve dist/ locally
-npm run cv        # rebuild public/cv.pdf from resume/cv.html
+npm run cv        # rebuild both PDFs in public/ from resume/
 ```
 
-- Prose sections (publications, skills, contact…): `index.html`
-- Path map: `src/data.ts`. `TRACKS` are the lines, `SPANS` the job roles, `NODES` the project stations
-- Styles and colour tokens: `src/styles.css`
-- Résumé source: `resume/cv.html` (printed to `public/cv.pdf`)
+- Academic page: `index.html`, `src/academic.css`
+- Industry page: `industry/index.html`, `src/styles.css`, and the path map in `src/data.ts` (`TRACKS` are the lines, `SPANS` the job roles, `NODES` the project stations)
+- Shared: colours in `src/tokens.css`, dark mode in `src/theme.ts`
+- PDFs: `resume/cv.html` prints to `public/cv.pdf`, `resume/academic-cv.html` to `public/academic-cv.pdf`
 - Every push to `main` deploys through `.github/workflows/deploy.yml` (Pages source: GitHub Actions)
 
 </details>
