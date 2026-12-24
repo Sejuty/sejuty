@@ -36,7 +36,7 @@
 <div class="wrap">
   <header class="top">
     <span>N. Tafannum</span>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
     <nav class="switch" aria-label="Portfolio version"><a href="../">Academic</a><a href="./" aria-current="page">Industry</a></nav>
     <button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -48,172 +48,207 @@
     <div class="title">
       <p class="eyebrow">Front-end engineer · Dhaka · Remote</p>
       <h1>Nishat <em>Tafannum</em></h1>
-      <p class="abstract">I build fast, accessible web applications with React, Next.js and TypeScript, and have done for 3+ years, for international ad tech and fintech clients. I build the design systems and shared component libraries behind them, and work directly with client teams in fully remote settings. Alongside engineering, I research machine learning.</p>
+      <p class="abstract">I build fast, accessible web applications with React, Next.js and TypeScript, and the design systems and shared component libraries behind them. For 3+ years I’ve worked directly with international ad tech and fintech clients, fully remote. I also research machine learning, with a paper at GeBNLP 2025: see my <a href="../">academic page</a>.</p>
       <div class="actions">
         <a class="btn solid" href="#work">See my work</a>
         <!-- the résumé as a wax seal: the same blob as the selected station's seal on the map -->
         <a class="cv-seal" href="../cv.pdf" target="_blank" rel="noopener"><svg viewBox="-13 -13 26 26" aria-hidden="true"><polygon class="shadow" points="11.3,0.0 11.5,1.5 10.9,2.9 9.9,4.1 9.2,5.3 8.5,6.6 7.6,7.6 6.3,8.3 5.2,8.9 4.0,9.7 2.7,10.0 1.3,9.7 0.0,9.3 -1.2,9.4 -2.6,9.7 -4.0,9.6 -5.3,9.2 -6.8,8.9 -8.4,8.4 -9.5,7.3 -9.8,5.7 -9.9,4.1 -10.1,2.7 -10.1,1.3 -9.7,0.0 -9.3,-1.2 -9.4,-2.5 -9.5,-3.9 -9.0,-5.2 -8.1,-6.2 -7.3,-7.3 -6.4,-8.4 -5.3,-9.3 -4.0,-9.7 -2.8,-10.3 -1.5,-11.1 -0.0,-11.7 1.5,-11.4 2.8,-10.6 4.1,-9.8 5.2,-9.0 5.9,-7.7 6.4,-6.4 7.2,-5.5 8.3,-4.8 9.5,-3.9 10.2,-2.7 10.7,-1.4" transform="translate(.6,1)"/><polygon class="wax" points="11.3,0.0 11.5,1.5 10.9,2.9 9.9,4.1 9.2,5.3 8.5,6.6 7.6,7.6 6.3,8.3 5.2,8.9 4.0,9.7 2.7,10.0 1.3,9.7 0.0,9.3 -1.2,9.4 -2.6,9.7 -4.0,9.6 -5.3,9.2 -6.8,8.9 -8.4,8.4 -9.5,7.3 -9.8,5.7 -9.9,4.1 -10.1,2.7 -10.1,1.3 -9.7,0.0 -9.3,-1.2 -9.4,-2.5 -9.5,-3.9 -9.0,-5.2 -8.1,-6.2 -7.3,-7.3 -6.4,-8.4 -5.3,-9.3 -4.0,-9.7 -2.8,-10.3 -1.5,-11.1 -0.0,-11.7 1.5,-11.4 2.8,-10.6 4.1,-9.8 5.2,-9.0 5.9,-7.7 6.4,-6.4 7.2,-5.5 8.3,-4.8 9.5,-3.9 10.2,-2.7 10.7,-1.4"/><circle class="rim" r="7.6"/><text class="lit" x=".35" y="3.75">CV</text><text class="press" y="3.4">CV</text></svg><span>Résumé <small>(PDF)</small></span></a>
       </div>
+      <ul class="stats">
+        <li><b>−75%</b> build time on Azerion’s ad tech Console</li>
+        <li><b>49</b> shared React building blocks written</li>
+        <li><b>3</b> platforms on the UI library I started</li>
+        <li><b>3+</b> projects using Plinth, my design system</li>
+      </ul>
     </div>
 
     <!-- Selected work. The map's detail panel tells the same projects in src/data.ts; shortcut: the two are kept in sync by hand -->
     <section class="sec" id="work">
-      <h2>Selected work</h2>
+      <h2>Featured work</h2>
       <div class="work">
         <article>
-          <h3>Improve Digital <span>ad tech Console, for Azerion</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · Apr 2026 – present</p>
-          <p>A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
-          <ul class="pts">
-            <li>Moved the build from Webpack to Vite and npm to Bun, cutting build time by 75%</li>
-            <li>Wrote 49 shared React building blocks: 26 components, 7 hooks, 12 utilities and 4 chart wrappers</li>
-            <li>Built a React data table that replaced jQuery DataTables in 15+ modules, over 3 phased releases</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about Improve Digital</span></summary>
+          <div>
+            <h3>Improve Digital <span>ad tech Console, for Azerion</span></h3>
+            <p class="when">Software Engineer L-1, Vivasoft · Apr 2026 – present</p>
+            <p>A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
+            <p class="stack">React · TypeScript · Vite · Bun · Tailwind CSS · Ant Design · ApexCharts · Laravel</p>
+          </div>
+          <div>
             <ul class="pts">
-              <li>Replaced Bootstrap with a prefixed Tailwind system across 2 platforms, so old and new styles don’t clash</li>
-              <li>Made one token file drive every colour and font size, replacing 40 hard-coded colour copies and 115 one-off sizes, guarded by 13 automated accessibility and style tests</li>
-              <li>Loaded only the chart types in use instead of the full 605 kB chart library, and cut the main font file by 60%</li>
-              <li>Added a personal number format setting across dashboards, tables and charts</li>
-              <li>Made the Console work under a strict Content Security Policy, a browser rule that blocks injected code</li>
-              <li>Left the codebase a net ~7k lines smaller</li>
+              <li>Moved the build from Webpack to Vite and npm to Bun, cutting build time by 75%</li>
+              <li>Wrote 49 shared React building blocks: 26 components, 7 hooks, 12 utilities and 4 chart wrappers</li>
+              <li>Built a React data table that replaced jQuery DataTables in 15+ modules, over 3 phased releases</li>
             </ul>
-          </details>
-          <p class="stack">React · TypeScript · Vite · Bun · Tailwind CSS · Ant Design · ApexCharts · Laravel</p>
+            <details class="more">
+              <summary>More details<span class="sr"> about Improve Digital</span></summary>
+              <ul class="pts">
+                <li>Replaced Bootstrap with a prefixed Tailwind system across 2 platforms, so old and new styles don’t clash</li>
+                <li>Made one token file drive every colour and font size, replacing 40 hard-coded colour copies and 115 one-off sizes, guarded by 13 automated accessibility and style tests</li>
+                <li>Loaded only the chart types in use instead of the full 605 kB chart library, and cut the main font file by 60%</li>
+                <li>Added a personal number format setting across dashboards, tables and charts</li>
+                <li>Made the Console work under a strict Content Security Policy, a browser rule that blocks injected code</li>
+                <li>Left the codebase a net ~7k lines smaller</li>
+              </ul>
+            </details>
+          </div>
         </article>
         <article>
-          <h3>Plinth <span>design system for internal tools, Azerion</span></h3>
-          <p class="when">Creator and maintainer · Oct 2026 – present</p>
-          <p>Internal tools are built by many people, and now by AI too, so each one ends up different. Plinth is a design system, a rule checker and an AI build process in one. It is used in 3+ projects, and planned for all of Azerion’s internal tools.</p>
-          <ul class="pts">
-            <li>Designed a 7-stage process, from plan to verify, where a script and not the AI decides whether a stage has passed. If the code changes later, the old pass no longer counts</li>
-            <li>Built one source of design tokens that generates themes for Ant Design 5 and 6, MUI, Tailwind 3 and 4 and plain CSS, plus a standard token file for Figma</li>
-            <li>Defined 8 page types, such as queue, explorer, report and wizard, each with a guide, limits and a machine-checked page spec</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about Plinth</span></summary>
+          <div>
+            <h3>Plinth <span>design system for internal tools, Azerion</span></h3>
+            <p class="when">Creator and maintainer · Oct 2026 – present</p>
+            <p>Internal tools are built by many people, and now by AI too, so each one ends up different. Plinth is a design system, a rule checker and an AI build process in one. It is used in 3+ projects, and planned for all of Azerion’s internal tools.</p>
+            <p class="stack">Node.js · Claude Code plugin · Design tokens · JSON Schema · Tailwind CSS · Ant Design · MUI · GitLab CI</p>
+          </div>
+          <div>
             <ul class="pts">
-              <li>Wrote 29 numbered design rules: scripts check what can be measured, and reviewers judge the rest</li>
-              <li>Made the generator refuse unsafe colours: it tests text contrast in both themes, and keeps chart colours apart for three kinds of colour blindness</li>
-              <li>Let each tool bring its own brand from two values; a brand colour that is hard to read is refused, and the nearest safe one suggested</li>
-              <li>Split the AI’s work into 16 skills and 3 agents. The two reviewers never see the builder’s notes, so their reviews stay independent</li>
-              <li>Made it ask instead of guess: open questions and three simple layouts come before any code</li>
-              <li>Made it learn carefully: a lesson seen 3 times becomes a proposal, and only a person can turn it into a rule</li>
-              <li>Designed 8 reference components, dark and light themes, and compact spacing</li>
-              <li>Built a baseline, so an older project is only held to the rules for new code</li>
-              <li>Built a live local dashboard that shows every stage and agent, and takes answers to the AI’s questions</li>
-              <li>Covered the scripts with 155 automated tests, and built a 13-task benchmark for the AI’s output</li>
-              <li>Limits: made for screens 992px and wider, with no right-to-left support yet</li>
+              <li>Designed a 7-stage process, from plan to verify, where a script and not the AI decides whether a stage has passed. If the code changes later, the old pass no longer counts</li>
+              <li>Built one source of design tokens that generates themes for Ant Design 5 and 6, MUI, Tailwind 3 and 4 and plain CSS, plus a standard token file for Figma</li>
+              <li>Defined 8 page types, such as queue, explorer, report and wizard, each with a guide, limits and a machine-checked page spec</li>
             </ul>
-          </details>
-          <p class="stack">Node.js · Claude Code plugin · Design tokens · JSON Schema · Tailwind CSS · Ant Design · MUI · GitLab CI</p>
+            <details class="more">
+              <summary>More details<span class="sr"> about Plinth</span></summary>
+              <ul class="pts">
+                <li>Wrote 29 numbered design rules: scripts check what can be measured, and reviewers judge the rest</li>
+                <li>Made the generator refuse unsafe colours: it tests text contrast in both themes, and keeps chart colours apart for three kinds of colour blindness</li>
+                <li>Let each tool bring its own brand from two values; a brand colour that is hard to read is refused, and the nearest safe one suggested</li>
+                <li>Split the AI’s work into 16 skills and 3 agents. The two reviewers never see the builder’s notes, so their reviews stay independent</li>
+                <li>Made it ask instead of guess: open questions and three simple layouts come before any code</li>
+                <li>Made it learn carefully: a lesson seen 3 times becomes a proposal, and only a person can turn it into a rule</li>
+                <li>Designed 8 reference components, dark and light themes, and compact spacing</li>
+                <li>Built a baseline, so an older project is only held to the rules for new code</li>
+                <li>Built a live local dashboard that shows every stage and agent, and takes answers to the AI’s questions</li>
+                <li>Covered the scripts with 155 automated tests, and built a 13-task benchmark for the AI’s output</li>
+                <li>Limits: made for screens 992px and wider, with no right-to-left support yet</li>
+              </ul>
+            </details>
+          </div>
         </article>
         <article>
-          <h3>az-ui-components <span>shared UI library, Azerion</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · Aug 2026 – present</p>
-          <p>Three ad tech platforms each had their own copy of the same navigation, sign-in pages and colours. I started the library that replaces them, and now co-develop it with a small team.</p>
-          <ul class="pts">
-            <li>Started the codebase and created 4 of its 5 packages: navigation, base components, sign-in pages and design tokens</li>
-            <li>Built the sign-in package: 4 complete pages for login, forgot password, set password and verify email</li>
-            <li>Built the first version of the token package: one typed source for colour, spacing and type that feeds both Ant Design and Tailwind</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about az-ui-components</span></summary>
+          <div>
+            <h3>az-ui-components <span>shared UI library, Azerion</span></h3>
+            <p class="when">Software Engineer L-1, Vivasoft · Aug 2026 – present</p>
+            <p>Three ad tech platforms each had their own copy of the same navigation, sign-in pages and colours. I started the library that replaces them, and now co-develop it with a small team.</p>
+            <p class="stack">React · TypeScript · Ant Design · Tailwind CSS · Bun · tsup · Storybook · GitLab CI</p>
+          </div>
+          <div>
             <ul class="pts">
-              <li>Turned it from a single package into a monorepo, so all the packages share one set of tools</li>
-              <li>Made the components work under a strict Content Security Policy, with tests that guard it</li>
-              <li>Now building its next set of blocks, which don’t need Ant Design: an error page, a stat card with a tooltip that works by mouse and keyboard, and the design of a filter bar</li>
+              <li>Started the codebase and created 4 of its 5 packages: navigation, base components, sign-in pages and design tokens</li>
+              <li>Built the sign-in package: 4 complete pages for login, forgot password, set password and verify email</li>
+              <li>Built the first version of the token package: one typed source for colour, spacing and type that feeds both Ant Design and Tailwind</li>
             </ul>
-          </details>
-          <p class="stack">React · TypeScript · Ant Design · Tailwind CSS · Bun · tsup · Storybook · GitLab CI</p>
+            <details class="more">
+              <summary>More details<span class="sr"> about az-ui-components</span></summary>
+              <ul class="pts">
+                <li>Turned it from a single package into a monorepo, so all the packages share one set of tools</li>
+                <li>Made the components work under a strict Content Security Policy, with tests that guard it</li>
+                <li>Now building its next set of blocks, which don’t need Ant Design: an error page, a stat card with a tooltip that works by mouse and keyboard, and the design of a filter bar</li>
+              </ul>
+            </details>
+          </div>
         </article>
         <article>
-          <h3>Automation <span>releases, checks and AI agents</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · Nov 2026 – present</p>
-          <p>If a step is repeated and has clear rules, a script should do it and a person should approve it.</p>
-          <ul class="pts">
-            <li>Releases: built the first version of the UI library’s release tool. It checks that everything is ready, prepares the branch, tags it, watches the publishing pipeline and opens the follow-up merge request</li>
-            <li>Speed checks: added a browser speed test to the Console’s merge requests. It logs in, works out which of 4 key pages a change affects, and measures only those</li>
-            <li>Design rules: built a Claude Code command for the Console that plans, builds and reviews screens against its design system</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about Automation</span></summary>
+          <div>
+            <h3>NetCapital <span>invoice financing, in-house at Azerion</span></h3>
+            <p class="when">Software Engineer L-1, Vivasoft · Aug 2025 – Mar 2026</p>
+            <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
+            <p class="stack">Next.js 15 · TypeScript · RTK Query · NextAuth.js · Keycloak · Highcharts · shadcn/ui</p>
+          </div>
+          <div>
             <ul class="pts">
+              <li>Led the front-end team of 2 junior developers from Sep 2025: code review, mentoring and deployments</li>
+              <li>Built the financing-order lifecycle, application approval, multi-account management and settlement workflows</li>
+              <li>Turned double-entry accounting, fee structures and product configuration into type-safe interfaces for factoring, loans and trade finance</li>
+            </ul>
+            <details class="more">
+              <summary>More details<span class="sr"> about NetCapital</span></summary>
+              <ul class="pts">
+                <li>Connected the interface to an AI model pipeline that shows predictions on real-time data</li>
+                <li>Built onboarding, role assignment and user management for merchants, buyers and financing providers</li>
+                <li>Built reusable geospatial visualisation modules</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="more-work">
+      <h2>More work</h2>
+      <div class="work rows">
+        <details class="row">
+          <summary><h3>Automation</h3> <span>releases, speed checks and AI agents</span> <span class="when">2026 – now</span></summary>
+          <div>
+            <p class="when">Software Engineer L-1, Vivasoft · Nov 2026 – present</p>
+            <p>If a step is repeated and has clear rules, a script should do it and a person should approve it.</p>
+            <ul class="pts">
+              <li>Releases: built the first version of the UI library’s release tool. It checks that everything is ready, prepares the branch, tags it, watches the publishing pipeline and opens the follow-up merge request</li>
+              <li>Speed checks: added a browser speed test to the Console’s merge requests. It logs in, works out which of 4 key pages a change affects, and measures only those</li>
+              <li>Design rules: built a Claude Code command for the Console that plans, builds and reviews screens against its design system</li>
               <li>Tested the release tool with 13 scenarios against a fake GitLab, so no test can publish anything by accident. The team has extended it since</li>
               <li>Set up the UI library’s shared workspace for AI agents from the company template, including a gate that runs the checks before an agent hands work back</li>
               <li>Automated my own career log: a small hook records my commits, and a reviewed step turns them into the facts behind my résumé</li>
             </ul>
-          </details>
-          <p class="stack">Bash · GitLab CI · Make · sitespeed.io · Claude Code</p>
-        </article>
-        <article>
-          <h3>NetCapital <span>invoice financing, in-house at Azerion</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · Aug 2025 – Mar 2026</p>
-          <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
-          <ul class="pts">
-            <li>Led the front-end team of 2 junior developers from Sep 2025: code review, mentoring and deployments</li>
-            <li>Built the financing-order lifecycle, application approval, multi-account management and settlement workflows</li>
-            <li>Turned double-entry accounting, fee structures and product configuration into type-safe interfaces for factoring, loans and trade finance</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about NetCapital</span></summary>
+            <p class="stack">Bash · GitLab CI · Make · sitespeed.io · Claude Code</p>
+          </div>
+        </details>
+        <details class="row">
+          <summary><h3>PiHR</h3> <span>60+ HR reports, in three languages</span> <span class="when">2024</span></summary>
+          <div>
+            <p class="when">Software Engineer L-1, Vivasoft · May – Oct 2024</p>
+            <p>Reporting and forms across the HR modules of a micro-frontend product: one app made of separately built parts.</p>
             <ul class="pts">
-              <li>Connected the interface to an AI model pipeline that shows predictions on real-time data</li>
-              <li>Built onboarding, role assignment and user management for merchants, buyers and financing providers</li>
-              <li>Built reusable geospatial visualisation modules</li>
+              <li>Integrated 60+ reports through a micro-frontend architecture with shared components</li>
+              <li>Built schema-based form validation, so every module checks data the same way</li>
+              <li>Added English, Bangla and Arabic support, including right-to-left layouts, without breaking existing views</li>
             </ul>
-          </details>
-          <p class="stack">Next.js 15 · TypeScript · RTK Query · NextAuth.js · Keycloak · Highcharts · shadcn/ui</p>
-        </article>
-        <article>
-          <h3>PiHR <span>HR &amp; payroll SaaS</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · May – Oct 2024</p>
-          <p>Reporting and forms across the HR modules of a micro-frontend product: one app made of separately built parts.</p>
-          <ul class="pts">
-            <li>Integrated 60+ reports through a micro-frontend architecture with shared components</li>
-            <li>Built schema-based form validation, so every module checks data the same way</li>
-            <li>Added English, Bangla and Arabic support, including right-to-left layouts, without breaking existing views</li>
-          </ul>
-          <p class="stack">Next.js · TypeScript · RTK Query · Zod · Tailwind CSS</p>
-        </article>
-        <article>
-          <h3>VivaKits <span>open-source component library</span></h3>
-          <p class="when">Software Engineer L-1, Vivasoft · Mar – Jun 2024</p>
-          <p>Accessible React components, started alongside PiHR and <a href="https://www.npmjs.com/package/vivakit">published on npm</a> for anyone to use.</p>
-          <ul class="pts">
-            <li>Designed and published Input, Select, OTP, Skeleton and Switch components</li>
-            <li>Wrote full API documentation, so other teams could adopt them directly</li>
-          </ul>
-          <p class="stack">React · TypeScript · Tailwind CSS</p>
-        </article>
-        <article>
-          <h3>Klikit <span>restaurant &amp; food delivery management</span></h3>
-          <p class="when">Associate Software Engineer, Vivasoft (also my university internship) · Feb – Jul 2023</p>
-          <p>A platform where restaurants manage their menus and their online orders from several delivery apps in one place.</p>
-          <ul class="pts">
-            <li>Built the time-slot view for Menu v2: a colour-coded week that shows when each menu is available, where users can add and remove times</li>
-            <li>Built the image uploader for menu items: up to 8 photos, resized automatically during upload, with a message for each one that fails</li>
-            <li>Built about 60% of Klikit’s own component library, including a tooltip, a dropdown, two file inputs, and a sidebar with menus nested to any depth</li>
-          </ul>
-          <details class="more">
-            <summary>More details<span class="sr"> about Klikit</span></summary>
+            <p class="stack">Next.js · TypeScript · RTK Query · Zod · Tailwind CSS</p>
+          </div>
+        </details>
+        <details class="row">
+          <summary><h3>VivaKits</h3> <span>accessible React components on npm</span> <span class="when">2024</span></summary>
+          <div>
+            <p class="when">Software Engineer L-1, Vivasoft · Mar – Jun 2024</p>
+            <p>Accessible React components, started alongside PiHR and <a href="https://www.npmjs.com/package/vivakit">published on npm</a> for anyone to use.</p>
             <ul class="pts">
+              <li>Designed and published Input, Select, OTP, Skeleton and Switch components</li>
+              <li>Wrote full API documentation, so other teams could adopt them directly</li>
+            </ul>
+            <p class="stack">React · TypeScript · Tailwind CSS</p>
+          </div>
+        </details>
+        <details class="row">
+          <summary><h3>Klikit</h3> <span>menu tools and a component library</span> <span class="when">2023</span></summary>
+          <div>
+            <p class="when">Associate Software Engineer, Vivasoft (also my university internship) · Feb – Jul 2023</p>
+            <p>A platform where restaurants manage their menus and their online orders from several delivery apps in one place.</p>
+            <ul class="pts">
+              <li>Built the time-slot view for Menu v2: a colour-coded week that shows when each menu is available, where users can add and remove times</li>
+              <li>Built the image uploader for menu items: up to 8 photos, resized automatically during upload, with a message for each one that fails</li>
+              <li>Built about 60% of Klikit’s own component library, including a tooltip, a dropdown, two file inputs, and a sidebar with menus nested to any depth</li>
               <li>Built a location search that suggests places near the user, and still works if they don’t share their location</li>
               <li>Made the self sign-up flow work on phones, and added checks for phone numbers and duplicate links</li>
               <li>Helped with the platform’s visual refresh: a new sidebar style and shared colour variables</li>
             </ul>
-          </details>
-          <p class="stack">React · Tailwind CSS · Formik · Yup · Axios · Storybook</p>
-        </article>
+            <p class="stack">React · Tailwind CSS · Formik · Yup · Axios · Storybook</p>
+          </div>
+        </details>
+        <details class="row">
+          <summary><h3>Smaller projects</h3> <span>Xsolla, Kothon AI, Pi-Utilities, Circle and WeSelect</span> <span class="when">2024 – 2025</span></summary>
+          <div>
+            <ul class="pts">
+              <li><b>Xsolla</b>: responsive pages for a game commerce platform, with content managed in the Strapi CMS. <span class="venue">May 2025.</span></li>
+              <li><b>Kothon AI</b>: secure upload of 100+ call recordings at once, sentiment dashboards and PDF reports. <span class="venue">Mar – Apr 2025.</span></li>
+              <li><b>Pi-Utilities</b>: interactive floor plans for assigning seats, and a meal module that renders 25% faster. <span class="venue">Nov 2024 – Feb 2025.</span></li>
+              <li><b>Circle</b>: account management and safety pages for a location-based social platform. <span class="venue">Jul – Nov 2024.</span></li>
+              <li><b>WeSelect</b>: applicant tracking, campaign and company features. <span class="venue">2024.</span></li>
+            </ul>
+          </div>
+        </details>
       </div>
-      <h3 class="sub">Smaller client projects</h3>
+      <h3 class="sub">Side projects</h3>
       <ul class="pubs">
-        <li><b>Xsolla</b>: responsive pages for a game commerce platform, with content managed in the Strapi CMS. <span class="venue">May 2025.</span></li>
-        <li><b>Kothon AI</b>: secure upload of 100+ call recordings at once, sentiment dashboards and PDF reports. <span class="venue">Mar – Apr 2025.</span></li>
-        <li><b>Pi-Utilities</b>: interactive floor plans for assigning seats, and a meal module that renders 25% faster. <span class="venue">Nov 2024 – Feb 2025.</span></li>
-        <li><b>Circle</b>: account management and safety pages for a location-based social platform. <span class="venue">Jul – Nov 2024.</span></li>
-        <li><b>WeSelect</b>: applicant tracking, campaign and company features. <span class="venue">2024.</span></li>
+        <li><a href="https://github.com/Sejuty/ques-log">ques-log</a>: a Claude Code plugin that frames your own questions in long sessions and jumps back to them. TypeScript. <span class="venue">Dec 2026.</span></li>
+        <li><a href="https://sigan-alpha.vercel.app">Sigan</a>: a parser, validator and two-way translator for a constructed language. Python, FastAPI, Next.js. <span class="venue">Jun – Aug 2026.</span></li>
       </ul>
     </section>
 
@@ -227,9 +262,7 @@
       <div class="plate-head">
         <span>The path so far</span>
         <span class="legend" aria-hidden="true">
-          <span><svg class="line" viewBox="0 0 24 14"><path d="M1 7H23" style="stroke:var(--ink)" stroke-width="7"/><path d="M1 7H23" style="stroke:var(--plate)" stroke-width="2.5"/></svg>Education</span>
-          <span><svg class="line" viewBox="0 0 24 14"><path d="M2 7H22" style="stroke:var(--sepia)" stroke-width="4" stroke-linecap="round"/></svg>Engineering</span>
-          <span><svg class="line" viewBox="0 0 24 14"><path d="M2 7H22" style="stroke:var(--ochre)" stroke-width="4" stroke-linecap="round"/></svg>Research</span>
+          <span><svg class="line" viewBox="0 0 24 14"><path d="M2 7H22" style="stroke:var(--sepia)" stroke-width="4" stroke-linecap="round"/></svg>Path walked</span>
           <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" style="fill:var(--plate);stroke:var(--ink)" stroke-width="2"/><circle cx="7" cy="7" r="1.7" style="fill:var(--ink)"/></svg>Project</span>
           <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.4" style="fill:var(--plate);stroke:var(--ink)" stroke-width="1.6"/><circle cx="7" cy="7" r="1.2" style="fill:var(--ink)"/></svg>Minor project</span>
           <span><svg class="line" viewBox="0 0 24 14"><path d="M2 7H22" style="stroke:var(--ink-soft)" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/></svg>Ahead</span>
@@ -237,79 +270,52 @@
         </span>
       </div>
       <div class="plate-body">
-        <svg id="map" role="group" aria-label="A map of my path, drawn like an old survey map: the degree branches into an engineering track, which later grows a tooling track, and research tracks; projects are places on them, and job roles are brackets alongside the engineering track. Use Tab to move between them and Enter to read about one."></svg>
+        <svg id="map" role="group" aria-label="A map of my work, drawn like an old survey map: an engineering track that starts in 2023 and a tooling track that branches off it in 2026; projects are places on them, and job roles are brackets alongside the engineering track. Use Tab to move between them and Enter to read about one."></svg>
         <aside class="detail" aria-live="polite" id="detail"></aside>
       </div>
-      <figcaption id="figcap">The degree branches into engineering, where I’ve worked since 2023, and research, which grew out of my thesis. Tooling, the things I build for other developers, branched off engineering in 2026. Footprints mark the path walked so far and dashes the road ahead; projects are places along each track, and brackets show the role each engineering project was done in. Time runs left to right (top to bottom on a phone), with 2019–2022 compressed. Select anything to read about it below.</figcaption>
+      <figcaption id="figcap">I’ve worked in engineering since 2023. Tooling, the things I build for other developers, branched off in 2026. Footprints mark the path walked so far and dashes the road ahead; brackets show the role each project was done in. Time runs left to right (top to bottom on a phone). Select anything to read about it below.</figcaption>
     </figure>
     </div></div>
     <div class="roll" aria-hidden="true"></div>
     </div>
 
     <section class="sec" id="skills">
-      <h2>Skills</h2>
-      <dl class="index">
-        <div><dt>Front end</dt><dd><ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>Ant Design</li><li>shadcn/ui</li></ul></dd></div>
-        <div><dt>State &amp; data</dt><dd><ul><li>Redux Toolkit</li><li>RTK Query</li><li>React Query</li><li>Zod</li><li>Highcharts</li><li>ApexCharts</li></ul></dd></div>
-        <div><dt>Architecture</dt><dd><ul><li>Design systems</li><li>Design tokens</li><li>Component libraries</li><li>Micro-frontends</li><li>Role-based access control</li></ul></dd></div>
-        <div><dt>Build &amp; delivery</dt><dd><ul><li>Vite</li><li>Bun</li><li>tsup</li><li>GitLab CI</li><li>Bash</li><li>Docker</li><li>Private npm registry</li></ul></dd></div>
-        <div><dt>Quality</dt><dd><ul><li>WCAG AA accessibility</li><li>ESLint</li><li>Biome</li><li>Automated style &amp; contrast tests</li><li>Storybook</li><li>sitespeed.io</li><li>Playwright</li><li>pytest</li></ul></dd></div>
-        <div><dt>Auth</dt><dd><ul><li>NextAuth.js</li><li>Keycloak</li></ul></dd></div>
-        <div><dt>Machine learning</dt><dd><ul><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>XGBoost</li><li>Hugging Face Transformers</li><li>OpenCLIP</li><li>BanglaBERT</li><li>LIME</li><li>FastAPI</li><li>Streamlit</li></ul></dd></div>
-        <div><dt>Evaluation</dt><dd><ul><li>Multi-criteria decision analysis (TOPSIS, SMAA-2, VIKOR, PROMETHEE II)</li><li>Calibration</li><li>Bootstrap intervals</li><li>Worst-group checks</li></ul></dd></div>
-        <div><dt>Workbench</dt><dd><ul><li>Git</li><li>Claude Code plugins, skills and agents</li><li>Jupyter</li></ul></dd></div>
-      </dl>
-    </section>
-
-    <section class="sec" id="research">
-      <h2>Research</h2>
-      <p class="lead">Alongside engineering, I research machine learning: choosing models by more than accuracy, fairness, and Bangla. My <a href="../">academic page</a> has the publications and full projects.</p>
-      <ul class="pubs">
-        <li><a href="https://aclanthology.org/2025.gebnlp-1.10/">WoNBias</a>: a dataset for classifying bias against women in Bengali text. <span class="venue">Published at GeBNLP 2025.</span></li>
-        <li><a href="https://github.com/Sejuty/accused-by-default">Accused by Default</a>: choosing AI-text detectors when false accusations, cost and explanations matter. <span class="venue">Aug – Dec 2026.</span></li>
-        <li><a href="https://github.com/Sejuty/med_rank">med_rank</a>: choosing a chest X-ray model by safety, calibration and cost as well as accuracy. <span class="venue">Dec 2026 – present.</span></li>
-        <li><a href="https://github.com/Sejuty/torn-bangla-letters">Torn Bangla Letters</a>: recognising handwritten letters from torn pieces. <span class="venue">Apr – Dec 2026.</span></li>
-      </ul>
-      <h3 class="sub">Side projects</h3>
-      <ul class="pubs">
-        <li><a href="https://github.com/Sejuty/ques-log">ques-log</a>: a Claude Code plugin that frames your own questions in long sessions and jumps back to them. TypeScript. <span class="venue">Dec 2026.</span></li>
-        <li><a href="https://artwork-style-explorer.streamlit.app/">Artwork Style Explorer</a>: a live app that maps about 10,000 paintings by how they look. Python, Streamlit. <span class="venue">Nov 2026.</span></li>
-        <li><a href="https://sigan-alpha.vercel.app">Sigan</a>: a parser, validator and two-way translator for a constructed language. Python, FastAPI, Next.js. <span class="venue">Jun – Aug 2026.</span></li>
-      </ul>
-    </section>
-
-    <section class="sec" id="education">
-      <h2>Education</h2>
-      <div class="plain">
-        <p><b>B.Sc. in Software Engineering</b> · Shahjalal University of Science and Technology (SUST), Bangladesh · 2019 – 2024</p>
-        <p>CGPA 3.77 out of 4.00, one of 3 students out of 51 with grade A. My thesis on gender bias in Bengali text became the published WoNBias dataset.</p>
-      </div>
-    </section>
-
-    <section class="sec" id="certificates">
-      <h2>Certificates</h2>
-      <dl class="index index-wide">
-        <div><dt>DataCamp · Python &amp; ML · 2026</dt><dd><ul><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/3bd15bfb79cfa9fb982328e94bc3325d4042cc0a">Introduction to Python</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/2ed53618c19ecbd8a74f44a82d9e866aca1d1f9b">Intermediate Python</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/3052bb5e87bb2e2f775cd1edb82f3b9da94fa896">Supervised Learning with scikit-learn</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/87867cdb16f15852381caff570b7dda07aea1f1a">Unsupervised Learning in Python</a></li></ul></dd></div>
-        <div><dt>DataCamp · Infrastructure · 2026</dt><dd><ul><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/ec198e09ed6cb214f9b90a384d333b542d27e6eb">Introduction to Docker</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/d09b5d068478ae139e4e703c405a9e55e1098469">Introduction to Kubernetes</a></li></ul></dd></div>
-      </dl>
-    </section>
-
-    <section class="sec" id="languages">
-      <h2>Languages</h2>
-      <div class="plain">
-        <p><b>English</b> · IELTS 7.5</p>
-        <p><b>Bangla</b> · Native</p>
+      <div class="cols">
+        <div>
+          <h2>Skills</h2>
+          <dl class="index">
+            <div><dt>Front end</dt><dd><ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>Ant Design</li><li>shadcn/ui</li></ul></dd></div>
+            <div><dt>State &amp; data</dt><dd><ul><li>Redux Toolkit</li><li>RTK Query</li><li>React Query</li><li>Zod</li><li>Highcharts</li><li>ApexCharts</li></ul></dd></div>
+            <div><dt>Architecture</dt><dd><ul><li>Design systems</li><li>Design tokens</li><li>Component libraries</li><li>Micro-frontends</li><li>Role-based access control</li></ul></dd></div>
+            <div><dt>Build &amp; delivery</dt><dd><ul><li>Vite</li><li>Bun</li><li>tsup</li><li>GitLab CI</li><li>Bash</li><li>Docker</li><li>Private npm registry</li></ul></dd></div>
+            <div><dt>Quality</dt><dd><ul><li>WCAG AA accessibility</li><li>ESLint</li><li>Biome</li><li>Automated style &amp; contrast tests</li><li>Storybook</li><li>sitespeed.io</li><li>Playwright</li></ul></dd></div>
+            <div><dt>Auth</dt><dd><ul><li>NextAuth.js</li><li>Keycloak</li></ul></dd></div>
+            <div><dt>Back end</dt><dd><ul><li>Python</li><li>FastAPI</li></ul></dd></div>
+            <div><dt>Workbench</dt><dd><ul><li>Git</li><li>Claude Code plugins, skills and agents</li></ul></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Certificates</h2>
+          <ul class="pubs"><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/ec198e09ed6cb214f9b90a384d333b542d27e6eb">Introduction to Docker</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/d09b5d068478ae139e4e703c405a9e55e1098469">Introduction to Kubernetes</a></li></ul>
+          <p class="by">DataCamp, 2026</p>
+          <h2>Languages</h2>
+          <div class="plain">
+            <p><b>English</b> · IELTS 7.5</p>
+            <p><b>Bangla</b> · Native</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="sec" id="contact">
       <h2>Contact</h2>
       <p>The best way to reach me is by email at <a href="mailto:nishat.tafannum00@gmail.com">nishat.tafannum00@gmail.com</a>. I’m open to front-end and full-stack roles, remote or in Dhaka.</p>
-      <p><a href="../cv.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> · <a href="https://github.com/Sejuty">GitHub</a> · <a href="https://huggingface.co/author00">Hugging Face</a> · <a href="https://www.linkedin.com/in/nishat-tafannum">LinkedIn</a></p>
+      <p><a href="../cv.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> · <a href="https://github.com/Sejuty">GitHub</a> · <a href="https://www.linkedin.com/in/nishat-tafannum">LinkedIn</a></p>
+      <p>B.Sc. in Software Engineering, SUST, 2019 – 2024. My research is on my <a href="../">academic page</a>.</p>
     </section>
   </main>
 
-  <footer class="note">The map runs from 2019 to the present.</footer>
+  <footer class="note">The map runs from 2023 to the present.</footer>
 </div>
 </body>
 </html>

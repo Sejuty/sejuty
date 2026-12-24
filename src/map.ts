@@ -1,9 +1,9 @@
-// The path map, "the path so far", drawn like an old survey map. The B.Sc. is the trunk (a double road); the engineering
-// track branches off it at the first job and the research tracks at the thesis. Each track is a trail of footprints
-// up to today and a dashed road after it. Projects are town marks on their track, job roles are brackets beside the
-// engineering track. Time runs left to right on wide screens and top to bottom on phones.
+// The path map, "the path so far", drawn like an old survey map. The engineering track starts at the first job and the
+// tooling track branches off it. Each track is a trail of footprints up to today and a dashed road after it. Projects
+// are town marks on their track, job roles are brackets beside the engineering track. Time runs left to right on wide
+// screens and top to bottom on phones.
 // Every position is computed from the data: there is no physics and nothing to drag.
-import { TRACKS, SPANS, NODES, AXIS, AXIS_BREAK, TICKS, type Track, type TrackId, type PathNode, type PathSpan } from './data'
+import { TRACKS, SPANS, NODES, AXIS, TICKS, type Track, type TrackId, type PathNode, type PathSpan } from './data'
 
 /** Must match the `@media (max-width: 760px)` block in styles.css that makes the map tall. */
 export const VERTICAL_QUERY = '(max-width: 760px)'
@@ -21,13 +21,12 @@ const ROW = 62 // distance between track rows
 const ROLE_RISE = 46 // role brackets sit this far above the engineering track (the top row)
 const ROLE_ROOM = 40 // the engineering row moves down this much to make room for them
 const ENG_GAP = 24 // extra room under engineering: its project labels, the "first job" note and the degree's label share it
-const RESEARCH_GAP = 16 // extra room between research rows, so labels under one don't touch labels above the next
 const AXIS_H = 30 // year labels along the bottom
 const MIN_GAP_H = 26 // stations on one track never get closer than this
 // phones
 const V_TOP = 56
 const V_END = 40
-const COL_GAP = 28 // between the engineering, education and research columns
+const COL_GAP = 40 // between the engineering and tooling columns
 const BRACKET_X = 8 // role brackets run down the left edge
 const MIN_GAP_V = 26
 const MIN_GAP_V2 = 40 // when either neighbour has a two-line label
@@ -62,9 +61,7 @@ interface SpanItem extends PathSpan {
   el: SVGGElement
   hit: SVGPathElement
   main: SVGPathElement
-  inner: SVGPathElement
   arrow: SVGPathElement
-  caps: [SVGRectElement, SVGCircleElement] // start square, end junction
   txt: SVGTextElement
 }
 type Item = Station | SpanItem
@@ -146,31 +143,29 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   const gAxis = el('g', { class: 'axis' }), gTracks = el('g'), gSpans = el('g'), gNodes = el('g')
   svg.append(gAxis, gTracks, gSpans, gNodes)
 
-  // ---- tracks (the education track's rails are drawn by the B.Sc. span, so it can be selected) ----
+  // ---- tracks ----
   const tracks = new Map<TrackId, TrackView>()
   for (const t of TRACKS) {
-    const g = el('g', { class: `track ${t.kind}` })
+    const g = el('g', { class: 'track' })
     const rail = el('path', { class: 'rail' }), cap = el('rect', { class: 'cap', width: 8, height: 8 }), arrow = el('path', { class: 'arrow' })
     const prints = el('g', { class: 'prints' }), ahead = el('path', { class: 'ahead' })
     const note = el('text', { class: 'note' }), name = el('text', { class: 'track-name' })
     note.textContent = t.branch?.label ?? ''
     name.textContent = t.label
-    if (t.kind !== 'edu') g.append(rail, prints, ahead, cap, arrow, note)
-    g.append(name)
+    g.append(rail, prints, ahead, cap, arrow, note, name)
     gTracks.append(g)
     tracks.set(t.id, { t, g, rail, prints, ahead, cap, arrow, note, name, cross: 0 })
   }
   const trackOf = (n: PathNode) => tracks.get(n.track)!
 
-  // ---- spans: the degree and the job roles ----
+  // ---- spans: the job roles ----
   const spans: SpanItem[] = SPANS.map(d => {
-    const g = el('g', { class: `span ${d.kind}`, tabindex: 0, role: 'button', 'aria-label': `${d.label}, ${d.when}` })
-    const hit = el('path', { class: 'hit' }), main = el('path', { class: 'main' }), inner = el('path', { class: 'inner' })
+    const g = el('g', { class: 'span role', tabindex: 0, role: 'button', 'aria-label': `${d.label}, ${d.when}` })
+    const hit = el('path', { class: 'hit' }), main = el('path', { class: 'main' })
     const arrow = el('path', { class: 'arrow' }), txt = el('text')
-    const caps: [SVGRectElement, SVGCircleElement] = [el('rect', { class: 'cap', width: 11, height: 11 }), el('circle', { class: 'cap', r: 6 })]
-    g.append(hit, main, inner, arrow, ...(d.kind === 'edu' ? caps : []), txt)
+    g.append(hit, main, arrow, txt)
     gSpans.append(g)
-    return { ...d, isSpan: true as const, el: g, hit, main, inner, arrow, caps, txt }
+    return { ...d, isSpan: true as const, el: g, hit, main, arrow, txt }
   })
   const spanById = new Map(spans.map(s => [s.id, s]))
 
@@ -178,8 +173,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   const nodes: Station[] = NODES.map(d => {
     if (!tracks.has(d.track)) throw new Error(`Fig. 1: ${d.id} is on unknown track ${d.track}`)
     if (d.within && !spanById.has(d.within)) throw new Error(`Fig. 1: ${d.id} is within unknown span ${d.within}`)
-    const kind = tracks.get(d.track)!.t.kind === 'eng' ? 'work' : 'research'
-    const g = el('g', { class: `node ${kind}${d.minor ? ' minor' : ''}`, tabindex: 0, role: 'button', 'aria-label': `${d.label}, ${d.when}` })
+    const g = el('g', { class: `node${d.minor ? ' minor' : ''}`, tabindex: 0, role: 'button', 'aria-label': `${d.label}, ${d.when}` })
     const txt = el('text')
     // a town mark (ring + dot); when selected, a wax seal pressed with the ✦ the detail panel uses for bullets
     const seal = el('g', { class: 'seal' })
@@ -203,7 +197,6 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   const byId = new Map<string, Item>(items.map(m => [m.id, m]))
 
   const along = (year: number) => a0 + warp(year) * (a1 - a0)
-  const measure = (t: SVGTextElement, s: string) => { t.textContent = s; return t.getComputedTextLength() }
   /** Sets a station's label, optionally wrapped onto two lines at the space nearest the middle; returns its width. */
   function setLabel(n: Station, text: string, wrap: boolean) {
     n.txt.replaceChildren()
@@ -231,26 +224,26 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   /** Rows on wide screens; on phones, columns sized so the longest labels fit on either side. */
   function placeTracks() {
     if (!vertical) {
-      // one row each, starting low enough for engineering's role brackets above it, with extra room after engineering and before research
+      // one row each, starting low enough for engineering's role brackets above it, with extra room after engineering
       let y = TOP + ROLE_ROOM
       TRACKS.forEach((t, i) => {
         const prev = TRACKS[i - 1]
-        if (prev) y += ROW + (prev.id === 'eng' ? ENG_GAP : 0) + (t.kind === 'research' ? (prev.kind === 'research' ? RESEARCH_GAP : 10) : 0)
+        if (prev) y += ROW + (prev.id === 'eng' ? ENG_GAP : 0)
         tracks.get(t.id)!.cross = y
       })
       for (const n of nodes) setLabel(n, n.label, false)
       return
     }
-    const eng = nodes.filter(n => trackOf(n).t.kind === 'eng'), res = nodes.filter(n => trackOf(n).t.kind !== 'eng')
+    const eng = nodes.filter(n => n.track === 'eng'), tool = nodes.filter(n => n.track !== 'eng')
     // Try full labels, then short ones; if both sides still don't fit, wrap the widest label onto two lines,
     // then the next widest, and so on, stopping as soon as everything fits.
     let short = false
     const wrapped = new Set<Station>(), width = new Map<Station, number>()
     const layoutFor = () => {
       for (const n of nodes) width.set(n, setLabel(n, short && n.short ? n.short : n.label, wrapped.has(n)) * V_TEXT_SCALE)
-      const left = Math.max(0, ...eng.map(n => width.get(n)!)), right = Math.max(0, ...res.map(n => width.get(n)!))
+      const left = Math.max(0, ...eng.map(n => width.get(n)!)), right = Math.max(0, ...tool.map(n => width.get(n)!))
       const xE = BRACKET_X + 12 + left + R + 8
-      const xR = xE + COL_GAP * 2
+      const xR = xE + COL_GAP
       return { xE, xR, spare: W - 4 - (xR + R + 8 + right) }
     }
     let cols = layoutFor()
@@ -263,8 +256,8 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       cols = layoutFor()
     }
     const shift = Math.max(0, cols.spare / 2) // centre the columns in whatever room is left
-    const xE = cols.xE + shift, xU = xE + COL_GAP, xR = cols.xR + shift
-    for (const tv of tracks.values()) tv.cross = tv.t.kind === 'eng' ? xE : tv.t.kind === 'edu' ? xU : xR
+    const xE = cols.xE + shift, xR = cols.xR + shift
+    for (const tv of tracks.values()) tv.cross = tv.t.id === 'eng' ? xE : xR
   }
 
   /** Puts stations on their track at their year, nudging apart any that would sit on top of each other. */
@@ -298,9 +291,9 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   /** Labels: beside stations on phones; on wide screens under them, flipping above when two would collide. */
   function placeLabels() {
     if (vertical) {
-      const roleStarts = spans.filter(sp => sp.kind === 'role').map(sp => along(sp.from))
+      const roleStarts = spans.map(sp => along(sp.from))
       for (const n of nodes) {
-        const left = trackOf(n).t.kind === 'eng', x = left ? -(R + 8) : R + 8
+        const left = n.track === 'eng', x = left ? -(R + 8) : R + 8
         // a two-line label is centred on the dot: first line a little above, second below
         attrs(n.txt, { x, y: n.lines === 2 ? -3 : 5, 'text-anchor': left ? 'end' : 'start' })
         for (const t of n.txt.querySelectorAll('tspan')) t.setAttribute('x', f(x))
@@ -358,7 +351,6 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       else g.append(el('line', { x1: f(p), x2: f(p), y1: 8, y2: by - 2 }))
       gAxis.append(g)
     }
-    gAxis.append(text('tick break', '≈', vertical ? { x: W - 4, y: along(AXIS_BREAK) - 5, 'text-anchor': 'end' } : { x: along(AXIS_BREAK), y: by - 6, 'text-anchor': 'middle' }))
 
     // today: a faint line across the map where every trail turns into the road ahead
     const today = el('g', { class: 'today' })
@@ -389,10 +381,9 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
     scale.append(text('scale-cap', 'Scale of years', { x: xs[0] - 12, y: by + 6, 'text-anchor': 'end' }))
     gAxis.append(scale)
 
-    // a compass rose in a square frame, in the empty stretch of the research rows before the first one begins
-    const research = TRACKS.filter(t => t.kind === 'research'), rows = research.map(t => tracks.get(t.id)!.cross)
-    const begins = Math.min(...research.map(t => t.from))
-    const cx = (along(TICKS[0]) + along(begins)) / 2 - 20, cy = (Math.min(...rows) + Math.max(...rows)) / 2
+    // a compass rose in a square frame, in the empty stretch of the tooling row before that track begins
+    const tool = tracks.get('tool')!
+    const cx = (along(TICKS[0]) + along(tool.t.from)) / 2, cy = tool.cross + 6
 
     // rhumb lines: 16 winds from the rose's frame out to the map's edges, under everything else on the map
     const rhumbs = el('g', { class: 'rhumbs' })
@@ -440,7 +431,6 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
     for (const tv of tracks.values()) {
       const { t, cross: c } = tv
       attrs(tv.name, vertical ? { visibility: 'hidden' } : { visibility: 'visible', x: 16, y: c + 4 })
-      if (t.kind === 'edu') continue
       const s = along(t.from), e = t.to === null ? a1 : along(t.to)
       let d: string
       if (t.branch) {
@@ -453,8 +443,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
         attrs(tv.cap, { visibility: 'hidden' })
       } else {
         d = vertical ? `M${f(c)},${f(s)} V${f(e)}` : `M${f(s)},${f(c)} H${f(e)}`
-        // on phones all research tracks share one column, so their separate start caps would just be noise
-        attrs(tv.cap, vertical ? { visibility: 'hidden' } : { visibility: 'visible', ...centred(tv.cap, s, c) })
+        attrs(tv.cap, { visibility: 'visible', ...(vertical ? centred(tv.cap, c, s) : centred(tv.cap, s, c)) })
       }
       tv.rail.setAttribute('d', d)
       drawTrail(tv)
@@ -469,41 +458,25 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
     for (const sp of spans) {
       const s = along(sp.from), e = sp.to === null ? a1 : along(sp.to)
       let d: string
-      if (sp.kind === 'edu') {
-        const c = [...tracks.values()].find(tv => tv.t.span === sp.id)!.cross
-        d = vertical ? `M${f(c)},${f(s)} V${f(e)}` : `M${f(s)},${f(c)} H${f(e)}`
-        attrs(sp.caps[0], vertical ? centred(sp.caps[0], c, s) : centred(sp.caps[0], s, c))
-        attrs(sp.caps[1], vertical ? { cx: c, cy: e } : { cx: e, cy: c })
-        const full = measure(sp.txt, sp.label)
-        if (vertical) {
-          if (c + 12 + full > W - 4 && sp.short) sp.txt.textContent = sp.short
-          attrs(sp.txt, { x: c + 12, y: s + 5, 'text-anchor': 'start' })
-        } else {
-          if (full > e - s + 40 && sp.short) sp.txt.textContent = sp.short
-          attrs(sp.txt, { x: (s + e) / 2, y: c - 12, 'text-anchor': 'middle' })
-        }
-        sp.arrow.setAttribute('d', '')
+      const open = sp.to === null
+      if (vertical) {
+        const x = BRACKET_X
+        d = open ? `M${f(x + 6)},${f(s)} H${f(x)} V${f(e)}` : `M${f(x + 6)},${f(s)} H${f(x)} V${f(e)} H${f(x + 6)}`
+        sp.arrow.setAttribute('d', open ? `M${f(x - 4)},${f(e)} L${f(x)},${f(e + 9)} L${f(x + 4)},${f(e)} Z` : '')
+        sp.txt.textContent = sp.short ?? sp.label
+        attrs(sp.txt, { x: x + 10, y: s - 5, 'text-anchor': 'start' }) // just above the bracket's start, clear of its first project
       } else {
-        const open = sp.to === null
-        if (vertical) {
-          const x = BRACKET_X
-          d = open ? `M${f(x + 6)},${f(s)} H${f(x)} V${f(e)}` : `M${f(x + 6)},${f(s)} H${f(x)} V${f(e)} H${f(x + 6)}`
-          sp.arrow.setAttribute('d', open ? `M${f(x - 4)},${f(e)} L${f(x)},${f(e + 9)} L${f(x + 4)},${f(e)} Z` : '')
-          sp.txt.textContent = sp.short ?? sp.label
-          attrs(sp.txt, { x: x + 10, y: s - 5, 'text-anchor': 'start' }) // just above the bracket's start, clear of its first project
-        } else {
-          const y = engCross - ROLE_RISE
-          d = open ? `M${f(s)},${f(y + 6)} V${f(y)} H${f(e)}` : `M${f(s)},${f(y + 6)} V${f(y)} H${f(e)} V${f(y + 6)}`
-          sp.arrow.setAttribute('d', open ? `M${f(e)},${f(y - 4)} L${f(e + 9)},${f(y)} L${f(e)},${f(y + 4)} Z` : '')
-          // the label sits on the bracket from its start, so short brackets (Associate SE) stay visible
-          sp.txt.textContent = sp.label
-          attrs(sp.txt, { x: s, y: y - 6, 'text-anchor': 'start' })
-        }
+        const y = engCross - ROLE_RISE
+        d = open ? `M${f(s)},${f(y + 6)} V${f(y)} H${f(e)}` : `M${f(s)},${f(y + 6)} V${f(y)} H${f(e)} V${f(y + 6)}`
+        sp.arrow.setAttribute('d', open ? `M${f(e)},${f(y - 4)} L${f(e + 9)},${f(y)} L${f(e)},${f(y + 4)} Z` : '')
+        // the label sits on the bracket from its start, so short brackets (Associate SE) stay visible
+        sp.txt.textContent = sp.label
+        attrs(sp.txt, { x: s, y: y - 6, 'text-anchor': 'start' })
       }
-      // the hit area keeps the exact line; what's drawn is hand-inked (both strokes of the degree's road alike)
+      // the hit area keeps the exact line; what's drawn is hand-inked
       sp.hit.setAttribute('d', d)
       const inked = ink(sp.hit, 0, sp.hit.getTotalLength(), vertical ? 0.5 : 1)
-      sp.main.setAttribute('d', inked); sp.inner.setAttribute('d', inked)
+      sp.main.setAttribute('d', inked)
     }
   }
 
@@ -573,7 +546,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   else {
     const hint = document.createElement('p')
     hint.className = 'hint'
-    hint.textContent = 'Select a station, a role or the degree on the map to read about it here.'
+    hint.textContent = 'Select a project or a role on the map to read about it here.'
     detail.replaceChildren(hint)
   }
 }

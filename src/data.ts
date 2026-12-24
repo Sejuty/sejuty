@@ -1,25 +1,20 @@
 // Content for Fig. 1, "the path so far". Edit this file to add or change what appears on the map.
 //
 // The map is drawn like a railway map:
-//  - TRACKS are the lines. The B.Sc. is the trunk; the engineering track and the research tracks branch off it.
-//  - SPANS are periods you can click: the degree (drawn as the education track itself) and the job roles
-//    (drawn as brackets under the engineering track).
+//  - TRACKS are the lines: engineering, and the tooling track that branches off it.
+//  - SPANS are the job roles, drawn as brackets beside the engineering track. You can click them too.
 //  - NODES are the stations: projects, placed on their track at the time they happened.
 
-export type TrackId = 'auth' | 'multi' | 'bias' | 'edu' | 'tool' | 'eng'
-export type TrackKind = 'edu' | 'eng' | 'research'
+export type TrackId = 'eng' | 'tool'
 
 export interface Track {
   id: TrackId
   label: string
-  kind: TrackKind
   /** Start and end as fractional years (2024.5 = mid-2024); `to: null` means it is still going. */
   from: number
   to: number | null
   /** Where this track leaves another one (drawn as a rounded bend), with a short caption. */
   branch?: { from: TrackId; label: string }
-  /** For the education track: the span whose details it shows when selected. */
-  span?: string
 }
 
 interface Detail {
@@ -34,7 +29,6 @@ interface Detail {
 }
 
 export interface PathSpan extends Detail {
-  kind: 'edu' | 'role'
   from: number
   to: number | null
 }
@@ -51,26 +45,17 @@ export interface PathNode extends Detail {
 
 /** Listed top to bottom as they appear on wide screens. */
 export const TRACKS: Track[] = [
-  { id: 'eng', label: 'Engineering', kind: 'eng', from: 2023.08, to: null, branch: { from: 'edu', label: 'first job' } },
-  { id: 'tool', label: 'Tooling', kind: 'eng', from: 2026.6, to: null, branch: { from: 'eng', label: 'building for builders' } },
-  { id: 'edu', label: 'Education', kind: 'edu', from: 2019.0, to: 2024.0, span: 'bsc' },
-  { id: 'bias', label: 'Bias & fairness', kind: 'research', from: 2024.0, to: null, branch: { from: 'edu', label: 'thesis' } },
-  { id: 'multi', label: 'Vision', kind: 'research', from: 2026.2, to: null },
-  { id: 'auth', label: 'Authorship', kind: 'research', from: 2026.6, to: null },
+  { id: 'eng', label: 'Engineering', from: 2023.08, to: null },
+  { id: 'tool', label: 'Tooling', from: 2026.6, to: null, branch: { from: 'eng', label: 'building for builders' } },
 ]
 
 export const SPANS: PathSpan[] = [
-  { id: 'bsc', kind: 'edu', from: 2019.0, to: 2024.0, label: 'B.Sc., Software Engineering', short: 'B.Sc., SUST', when: 'Education · SUST · 2019–2024',
-    text: 'Undergraduate degree at Shahjalal University of Science and Technology (session 2018–22, completed in 2024 after COVID-19 closures).',
-    pts: ['Graduated with a CGPA of 3.77 out of 4.00, one of 3 students out of 51 with grade A',
-      'Coursework in machine learning, artificial intelligence, data science, statistics and probability, calculus, and linear and abstract algebra',
-      'Undergraduate thesis on gender bias detection in Bengali text, which became the WoNBias dataset'] },
-  { id: 'assoc', kind: 'role', from: 2023.08, to: 2023.55, label: 'Associate SE', when: 'Role · Vivasoft (also my university internship) · Feb–Jul 2023',
+  { id: 'assoc', from: 2023.08, to: 2023.55, label: 'Associate SE', when: 'Role · Vivasoft (also my university internship) · Feb–Jul 2023',
     text: 'My first engineering role, building front-end features for client products while still at university.',
     pts: ['Built about 60% of the component library of Klikit, a restaurant management platform',
       'Built the time-slot view and image uploader for its Menu v2',
       'Left the role to complete the final year of my B.Sc.'] },
-  { id: 'l1', kind: 'role', from: 2024.17, to: null, label: 'Software Engineer L-1, Vivasoft', short: 'SE L-1, Vivasoft', when: 'Role · Vivasoft · Mar 2024–present',
+  { id: 'l1', from: 2024.17, to: null, label: 'Software Engineer L-1, Vivasoft', short: 'SE L-1, Vivasoft', when: 'Role · Vivasoft · Mar 2024–present',
     text: 'Front-end engineer delivering React, Next.js and TypeScript applications to international ad tech and fintech clients, fully remote. I now lead front-end work for Azerion’s ad tech platforms.',
     pts: ['Build shared component libraries and design systems, and lead build-tool migrations, across client projects',
       'Built role-based access control, multi-step workflows and interactive data visualizations; improved component rendering performance by 25%',
@@ -152,55 +137,12 @@ export const NODES: PathNode[] = [
     pts: ['Published under the MIT licence and installable from its own marketplace',
       'Strips terminal control characters from messages; 10 stress tests feed it hostile input',
       'Built with TypeScript'] },
-  { id: 'wonbias', track: 'bias', year: 2025.3, label: 'WoNBias', when: 'Research · Bias & fairness · Published at GeBNLP 2025 (co-located with ACL 2025)',
-    text: 'A dataset for classifying bias and prejudice against women in Bengali text, which grew out of my undergraduate thesis.',
-    pts: ['Began as a thesis on gender bias detection with a fine-tuned BanglaBERT model; my team built the first 11,000+ entries',
-      'After graduating, I mentored 2 junior students who extended it to 31,484 entries from social media, blogs, news, surveys and focus groups',
-      'I led dataset design, model evaluation and manuscript drafting for the published paper'] },
-  { id: 'bias', track: 'bias', year: 2026.55, label: 'Bias vs personalization', short: 'Bias vs personal.', when: 'Research · Bias & fairness · Ongoing',
-    text: 'A study of how LLMs write Bangla bedtime stories when asked to personalize them, measured against a corpus of human-written stories built for it.',
-    pts: ['Generates stories personalized by the parent’s role and the child’s gender',
-      'Aims to separate legitimate personalization from stereotyped bias in the generated stories',
-      'Built the human reference: a corpus of Bangla children’s stories (chotoder golpo), extracted with OCR from PDF books',
-      'Builds on the bias work begun with WoNBias'] },
-  { id: 'meme', track: 'multi', year: 2026.54, label: 'Meme clustering', short: 'Memes', when: 'Research · Vision · Jul 2026 · Submitted to a conference',
-    text: 'An unsupervised method that groups memes by meaning, combining what an image shows with the text in and about it.',
-    pts: ['Clustered 22,842 memes by fusing CLIP image features, generated captions and OCR-extracted text, then tested with K-Means and HDBSCAN',
-      'Adding captions raised the K-Means silhouette score from 0.387 to 0.621, the strongest single improvement',
-      'Weight experiments showed fusion helps only when balanced: too much OCR weight made the HDBSCAN clusters collapse'] },
-  { id: 'artwork', track: 'multi', year: 2026.85, minor: true, label: 'Artwork Style Explorer', short: 'Artwork styles', when: 'Project · Vision · Nov 2026',
-    text: 'Can a model rediscover art movements without being told? Clusters about 10,000 WikiArt paintings, with a live app to explore the result.',
-    pts: ['CLIP embeddings match the real styles far better than raw pixels (ARI 0.189 against 0.019)',
-      'Most mixed clusters group paintings by subject or medium rather than by movement',
-      'The app guesses an uploaded picture’s subject and style from its 15 nearest paintings: right first time for 81% and 58% in leave-one-out tests'] },
-  { id: 'torn', track: 'multi', year: 2026.29, label: 'Torn Bangla Letters', short: 'Torn letters', when: 'Research · Vision · Apr–Dec 2026',
-    text: 'Recognising handwritten Bangla letters from torn pieces of paper, without putting the pieces back together.',
-    pts: ['A model that reads all the pieces together is right 94.7, 93.7 and 92.3% of the time on 2, 3 and 4 pieces, against 95.8% on whole letters',
-      'That matches perfect reassembly; a model trained only on whole letters drops to 31.6% on one of two pieces',
-      'Limits: the tears are simulated, with one training seed and one dataset; no real torn paper has been tested yet'] },
-  { id: 'medrank', track: 'multi', year: 2026.95, label: 'med_rank', when: 'Research · Vision · Dec 2026–present',
-    text: 'Accurate, but for whom? Choosing a chest X-ray model that spots fluid around the lung, by more than its accuracy. Not for clinical use.',
-    pts: ['Trained and compared models on NIH ChestX-ray14 (112,120 images, 30,805 patients), with no patient in both training and test',
-      'A hard safety rule on the worst-served group runs before any ranking, so a cheap model can’t make up for missed diagnoses',
-      'ResNet-18 was chosen over ResNet-50 despite a slightly lower test AUROC (0.808 against 0.816): it is better calibrated and about 3× faster'] },
-  { id: 'accused', track: 'auth', year: 2026.65, label: 'Accused by Default', short: 'Accused', when: 'Research · Authorship · Aug–Dec 2026',
-    text: 'Choosing an AI-text detector when false accusations, cost and explanations matter, not only accuracy.',
-    pts: ['Compared Logistic Regression, Linear SVM, XGBoost and DistilBERT on 3,000 texts from the RAID benchmark; at the default threshold DistilBERT caught 98.3% of AI texts but falsely accused 18.0% of human authors',
-      'TOPSIS and fuzzy TOPSIS, two ways of ranking options on several criteria at once, both chose Logistic Regression over 7 criteria and put DistilBERT last',
-      'On a kind of writing left out of training, detectors falsely accused up to 77% of human texts; refitting the threshold on 20 human texts brought each to about 5%'] },
-  { id: 'choto', track: 'auth', year: 2026.85, label: 'Chotogolpo: AI vs human', short: 'Chotogolpo', when: 'Research · Authorship · Ongoing',
-    text: 'Telling AI-written Bangla short stories (chotogolpo) apart from human-written ones.',
-    pts: ['Uses stylometric methods to find writing patterns that set LLM-generated stories apart from human ones',
-      'Extends my English human vs AI text work to Bangla, a low-resource setting',
-      'Focuses on literary short fiction rather than question-answer text'] },
 ]
 
 /**
- * The time axis is not linear: each knot is [year, distance along the axis]. The quiet years 2019–2022 are
- * squeezed together (shown with a ≈ break); 2024, with the most engineering stops, and 2026, the busiest research
- * year, get the most room. The last knot must stay ahead of today, or the "today" line sticks to the map's edge:
+ * The time axis is not linear: each knot is [year, distance along the axis]. 2023, with one
+ * stop, is squeezed; 2024, with the most engineering stops, and 2026, with the tooling track, get the most room. The last knot must stay ahead of today, or the "today" line sticks to the map's edge:
  * add a year here (and to TICKS) before it runs out.
  */
-export const AXIS: [number, number][] = [[2018.4, 0], [2023, 0.6], [2024, 1.3], [2025, 2.85], [2026, 3.85], [2027, 6.25], [2028, 6.95]]
-export const AXIS_BREAK = 2021.4
-export const TICKS = [2019, 2023, 2024, 2025, 2026, 2027]
+export const AXIS: [number, number][] = [[2022.85, 0], [2024, 1.1], [2025, 2.9], [2026, 4], [2027, 6.3], [2028, 6.95]]
+export const TICKS = [2023, 2024, 2025, 2026, 2027]

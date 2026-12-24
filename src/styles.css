@@ -14,8 +14,7 @@
   --mono: 'IM Fell English SC', Georgia, serif; /* small labels, set in caps like the lettering on an old map */
   --hand: 'Felipa', 'IM Fell English', Georgia, serif; /* Fig. 1's lettering: a chancery hand, as if inked onto the map by pen */
 }
-/* Dark: the same sheet read by lamplight. Ochre and sepia are pulled apart in lightness, not just hue,
-   so the engineering and research tracks stay distinct for colour-blind readers.
+/* Dark: the same sheet read by lamplight.
    data-theme is set by the inline script in index.html (saved choice, else the OS setting). */
 :root[data-theme="dark"] {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .65 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -95,6 +94,10 @@ h1 em { color: var(--sepia); }
 @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
   .abstract::first-letter { float: none; font-size: inherit; line-height: inherit; margin: 0 .1em 0 0; -webkit-initial-letter: 3; initial-letter: 3; }
 }
+/* four results, before any scrolling */
+.stats { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 28px; }
+.stats li { border-top: 1px solid var(--hairline); padding-top: 12px; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.stats b { display: block; font: 400 38px/1.1 var(--display); color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn {
   display: inline-flex; align-items: center; min-height: 44px;
@@ -227,7 +230,7 @@ figure.plate {
 #map { --display: var(--hand); --mono: var(--hand); }
 #map :is(.track-name, .span.role text) { text-transform: none; letter-spacing: .04em; }
 /* the hand runs small for its size, so the map's lettering is set larger than the print around it */
-#map .node text, #map .span.edu text { font-size: 16.5px; }
+#map .node text { font-size: 16.5px; }
 #map .node.sel text { font-size: 18.5px; }
 /* minor stops: smaller, softer labels; one with no room for its label shows it only on hover, focus or selection */
 #map .node.minor text { font-size: 14.5px; fill: var(--ink-soft); }
@@ -237,7 +240,7 @@ figure.plate {
 #map .track-name { font-size: 14.5px; }
 #map :is(.span.role text, .track .note, .today text, .scale-cap, .tick text) { font-size: 14px; }
 #map :is(.incognita, .scale-year) { font-size: 15px; }
-#map { text-shadow: none; /* labels carry a paper-coloured halo the shadow would smudge */ display: block; width: calc(100% - 16px); margin: 0 8px; height: 544px; user-select: none; -webkit-user-select: none; }
+#map { text-shadow: none; /* labels carry a paper-coloured halo the shadow would smudge */ display: block; width: calc(100% - 16px); margin: 0 8px; height: 324px; user-select: none; -webkit-user-select: none; }
 aside.detail { border-top: 1px solid var(--hairline); box-shadow: inset 4px 0 0 var(--sepia); padding: 22px 24px 24px 28px; min-width: 0; scroll-margin-bottom: 16px; }
 aside.detail p.hint { margin: 0; font-style: italic; color: var(--ink-faint); }
 aside.detail .k { font: 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px; }
@@ -252,7 +255,6 @@ figcaption b { font-family: var(--display); font-style: italic; color: var(--ink
 /* ---- Fig. 1: the path map ---- */
 .tick line { stroke: var(--hairline); stroke-dasharray: 2 4; }
 .tick text { font: 12.5px var(--mono); fill: var(--ink-faint); }
-text.tick.break { font: 16px var(--display); fill: var(--ink-soft); }
 /* wide screens: an old map's scale bar instead of year labels, a compass rose, and a "today" line */
 .scale .seg.dark { fill: var(--ink-soft); } .scale .seg.light { fill: var(--plate); }
 .scale .seg-frame { fill: none; stroke: var(--ink-soft); stroke-width: 1; }
@@ -271,39 +273,30 @@ text.tick.break { font: 16px var(--display); fill: var(--ink-soft); }
 .rhumbs line { stroke: var(--ink-faint); stroke-width: .6; opacity: .28; }
 .rhumbs line.wind { stroke: var(--rubric); opacity: .3; }
 
-/* tracks: footprints walked up to today, then a dashed road ahead; sepia (darker) for engineering, ochre for research */
+/* tracks: footprints walked up to today, then a dashed road ahead; in sepia */
 .track { transition: opacity .2s; }
 .track .rail { fill: none; stroke: none; } /* geometry only: the trail is drawn by .prints and .ahead */
-.track.eng .prints { fill: var(--sepia); } .track.research .prints { fill: var(--ochre); }
-.track .ahead { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 6; }
-.track.eng .ahead { stroke: var(--sepia); } .track.research .ahead { stroke: var(--ochre); }
+.track .prints { fill: var(--sepia); }
+.track .ahead { fill: none; stroke: var(--sepia); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 6; }
 /* where a path starts: a small solid square, so it can't be mistaken for a project station */
-.track .cap { stroke: none; }
-.track.eng .cap { fill: var(--sepia); }
-.track.research .cap { fill: var(--ochre); }
-.track.eng .arrow { fill: var(--sepia); }
-.track.research .arrow { fill: var(--ochre); }
+.track .cap { stroke: none; fill: var(--sepia); }
+
+.track .arrow { fill: var(--sepia); }
+
 .track .note { font: italic 13px var(--display); fill: var(--ink-soft); }
 .track-name { font: italic 11px var(--display); letter-spacing: .22em; text-transform: uppercase; fill: var(--ink-soft); } /* like a territory on a map */
 svg.focus .track.dim { opacity: .18; }
 
-/* spans: the degree is the education track itself (a double rail); roles are brackets under engineering */
+/* spans: the job roles, as brackets over engineering */
 .span { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: opacity .2s; }
 .span .hit { fill: none; stroke: transparent; stroke-width: 22; pointer-events: stroke; }
-.span .main, .span .inner { fill: none; pointer-events: none; transition: stroke .2s, stroke-width .2s; }
-.span.edu .main { stroke: var(--ink); stroke-width: 8; }
-.span.edu .inner { stroke: var(--plate); stroke-width: 3; }
-.span.edu .cap { fill: var(--plate); stroke: var(--ink); stroke-width: 2.5; transition: stroke .2s; }
-.span.edu text { font: 14px var(--display); fill: var(--ink); paint-order: stroke; stroke: var(--plate); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.span .main { fill: none; pointer-events: none; transition: stroke .2s, stroke-width .2s; }
 .span.role .main { stroke: var(--ink-soft); stroke-width: 1.5; }
-.span.role .inner { display: none; }
 .span.role .arrow { fill: var(--ink-soft); }
 .span.role text { font: 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; fill: var(--ink-soft);
   paint-order: stroke; stroke: var(--plate); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
-.span.edu rect.cap { fill: var(--ink); stroke: none; transition: fill .2s; }
-.span:hover .main, .span:hover .cap { stroke: var(--sepia); }
-.span.sel .main, .span.sel .cap { stroke: var(--sepia); }
-.span:hover rect.cap, .span.sel rect.cap { fill: var(--sepia); }
+.span:hover .main { stroke: var(--sepia); }
+.span.sel .main { stroke: var(--sepia); }
 .span.role.sel .main { stroke-width: 2.5; }
 .span.sel .arrow { fill: var(--sepia); }
 .span.sel text { fill: var(--sepia); }
@@ -314,16 +307,16 @@ svg.focus .span.dim { opacity: .22; }
 .node circle { transition: opacity .2s; }
 .node circle.hit { fill: transparent; stroke: none; }
 .node circle.dot { fill: var(--plate); stroke-width: 2.2; transform-box: fill-box; transform-origin: center; transition: transform .2s, opacity .2s; }
-.node.work circle.dot { stroke: var(--sepia); } .node.research circle.dot { stroke: var(--ochre); }
+.node circle.dot { stroke: var(--sepia); }
 .node .town { stroke: none; pointer-events: none; }
-.node.work .town { fill: var(--sepia); } .node.research .town { fill: var(--ochre); }
+.node .town { fill: var(--sepia); }
 .node:hover circle.dot { transform: scale(1.2); }
 .node text { font-family: var(--display); font-size: 14px; fill: var(--ink); paint-order: stroke; stroke: var(--plate); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; transition: opacity .2s, transform .2s; }
 .seal { display: none; pointer-events: none; }
 .node.sel .seal { display: inline; }
 .node.sel circle.dot, .node.sel .town { display: none; }
 .seal-shadow { fill: var(--ink); opacity: .3; }
-.node.work .seal-wax { fill: var(--sepia); } .node.research .seal-wax { fill: var(--ochre); }
+.node .seal-wax { fill: var(--sepia); }
 .seal-rim { fill: none; stroke: var(--ink); stroke-width: 1.4; opacity: .25; }
 .seal-mark { fill: var(--plate); opacity: .8; }
 .node.sel text { fill: var(--sepia); font-size: 16px; stroke-width: 5px; }
@@ -353,26 +346,36 @@ section.sec::before {
 }
 section.sec.sec-wide { max-width: none; }
 section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
-/* selected work: one entry per project, in the same voice as the map's detail panel */
-.work { display: grid; gap: 40px; }
-.work article { display: grid; gap: 10px; align-content: start; }
+/* featured work: a ruled row per project, facts on the left and results on the right */
+.work article { display: grid; gap: 16px; padding-block: 28px; border-top: 1px solid var(--hairline); }
+.work article > div, .row > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .work h3 { font: 26px/1.15 var(--display); margin: 0; }
-.work h3 span { font-style: italic; font-size: .7em; color: var(--ink-soft); margin-left: .3em; }
+.work h3 span { display: block; font-style: italic; font-size: .7em; line-height: 1.4; color: var(--ink-soft); }
 .work p { margin: 0; }
 .work .when { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+/* more work: one line per project that opens */
+.row { border-top: 1px solid var(--hairline); }
+.row:last-child { border-bottom: 1px solid var(--hairline); }
+.row summary { display: grid; grid-template-columns: 1em 190px minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding-block: 14px; cursor: pointer; list-style: none; }
+.row summary::-webkit-details-marker { display: none; }
+.row summary::before { content: '▸'; color: var(--sepia); transition: transform .2s; }
+.row[open] summary::before { transform: rotate(90deg); }
+.row summary h3 { font-size: 21px; }
+.row summary > span:not(.when) { color: var(--ink-soft); }
+.row summary:hover h3 { color: var(--sepia); }
+.row summary:focus-visible { outline: 2px solid var(--sepia); outline-offset: 3px; }
+.row > div { padding: 2px 0 24px calc(1em + 12px); }
 .more summary { width: fit-content; cursor: pointer; font-size: 15px; color: var(--sepia); text-decoration: underline; text-underline-offset: 3px; }
 .more summary:focus-visible { outline: 2px solid var(--sepia); outline-offset: 3px; }
 .more[open] summary { margin-bottom: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .work .stack { font-size: 15px; font-style: italic; color: var(--ink-faint); }
-.lead { margin: 0 0 20px; color: var(--ink-soft); }
 section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .pubs li { padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; }
 .pubs .venue { font-style: italic; }
 /* Skills & certificates: set like a book index — mono label, dotted leader, then items run on with sepia middle dots. */
-.index { --label: 250px; margin: 0; display: grid; gap: 18px; }
-.index-wide { --label: 310px; } /* fits "DATACAMP · INFRASTRUCTURE · 2026" plus its leader */
+.index { --label: 170px; margin: 0; display: grid; gap: 18px; }
 .index > div { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline; }
 .index dt {
   display: flex; align-items: baseline; gap: 10px; padding-right: 14px;
@@ -384,6 +387,9 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .index li { display: inline; }
 /* the trailing space gives lines a place to wrap (the <li>s have no whitespace between them); the dot stays at the line end */
 .index li + li::before { content: '\00b7\0020'; color: var(--sepia); font-weight: 600; margin-left: .45em; word-spacing: .2em; }
+.cols { display: grid; gap: 44px 56px; }
+.cols h2:not(:first-child) { margin-top: 40px; }
+.by { margin: 10px 0 0; font-size: 15px; font-style: italic; color: var(--ink-faint); }
 .plain p { margin: 0; }
 .plain b { font-family: var(--display); }
 .plain { display: grid; gap: 12px; }
@@ -392,7 +398,7 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 
 /* Keep this query in sync with VERTICAL_QUERY in src/map.ts */
 @media (max-width: 760px) {
-  #map { height: 880px; }
+  #map { height: 720px; }
   aside.detail { padding: 18px 16px 20px 20px; }
 }
 @media (max-width: 480px) {
@@ -409,8 +415,8 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 
 /* Wide screens: split content into columns so it spans the full width without long lines. */
 @media (min-width: 900px) {
-  #languages .plain { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .work article { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 48px; }
+  .cols { grid-template-columns: minmax(0, 1fr) 250px; }
   aside.detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; align-items: start; }
   aside.detail > :not(ul) { grid-column: 1; }
   aside.detail ul.pts { grid-column: 2; grid-row: 1 / span 3; }
@@ -421,6 +427,8 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
   /* header: name and theme button share the first line, the section links wrap below */
   header.top nav:not(.switch) { order: 1; margin-left: 0; }
   .switch { margin-left: auto; }
+  .row summary { grid-template-columns: 1em minmax(0, 1fr) auto; }
+  .row summary > span:not(.when) { grid-area: 2 / 2 / auto / -1; }
   .index { gap: 16px; }
   .index > div { grid-template-columns: minmax(0, 1fr); }
   .index dt { margin-bottom: 2px; padding-right: 0; }
