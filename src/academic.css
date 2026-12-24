@@ -44,6 +44,8 @@ section li + li { margin-top: 5px; }
 .rows > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
 .rows dt { color: var(--ink-faint); }
 .rows dd { margin: 0; }
+.rows dd p { margin: 0; }
+.rows dd p + p { margin-top: 5px; }
 
 .pub + .pub, .job + .job { margin-top: 18px; }
 .pub p, .job p { margin: 2px 0 0; }
