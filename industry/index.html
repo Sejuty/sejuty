@@ -93,20 +93,22 @@
             <p class="result"><b>3+</b> projects using it</p>
             <p class="when">Creator and maintainer · Oct 2026 – present</p>
           </header>
-          <p>Internal tools are built by many people, and now by AI too, so each one ends up different. Plinth is a design system, a rule checker and an AI build process in one, planned for all of Azerion’s internal tools.</p>
+          <p>Plinth makes every internal tool look and behave the same, whichever UI framework it is built with. It is a design system, a rule checker and an AI build process in one, planned for all of Azerion’s internal tools.</p>
           <div class="groups">
             <div>
               <h4>Design system</h4>
               <ul class="pts">
-                <li>One token source that themes Ant Design, MUI, Tailwind and plain CSS</li>
-                <li>A brand colour that is hard to read is refused, and a safe one suggested</li>
+                <li>Adapters for Ant Design, MUI, Tailwind and plain CSS, all generated from one token source; any other framework can get its own</li>
+                <li>Each tool can keep its own brand colour; one that is hard to read is refused, and the nearest safe one suggested</li>
                 <li>8 page types, each with a machine-checked spec</li>
+                <li>A standard token file for Figma</li>
               </ul>
             </div>
             <div>
               <h4>Rules &amp; checks</h4>
               <ul class="pts">
                 <li>29 numbered design rules: scripts check what can be measured, reviewers judge the rest</li>
+                <li>Text contrast and colour-blind-safe chart colours are tested, not judged by eye</li>
                 <li>Older projects are only held to the rules for new code</li>
                 <li>155 automated tests cover the scripts</li>
               </ul>
@@ -114,9 +116,10 @@
             <div>
               <h4>AI process</h4>
               <ul class="pts">
-                <li>7 stages, from plan to verify: a script, not the AI, decides if each has passed</li>
-                <li>16 skills and 3 agents; the two reviewers never see the builder’s notes</li>
+                <li>7 stages: plan, test, build, review, verify, remember and improve. A script, not the AI, decides if each has passed</li>
                 <li>Open questions and three simple layouts come before any code</li>
+                <li>Tests are written before the page, and screenshots are reviewed in light and dark</li>
+                <li>16 skills and 3 agents; the two reviewers never see the builder’s notes</li>
               </ul>
             </div>
           </div>
@@ -140,7 +143,6 @@
         <article class="half">
           <header>
             <h3>NetCapital <span>invoice financing, in-house at Azerion</span></h3>
-            <p class="result"><b>2</b> junior developers led</p>
             <p class="when">Software Engineer L-1, Vivasoft · Aug 2025 – Mar 2026</p>
           </header>
           <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
@@ -262,29 +264,49 @@
     </div>
 
     <section class="sec" id="skills">
-      <div class="cols">
+      <h2>Skills</h2>
+      <div class="groups">
         <div>
-          <h2>Skills</h2>
-          <dl class="index">
-            <div><dt>Front end</dt><dd><ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>Ant Design</li><li>shadcn/ui</li></ul></dd></div>
-            <div><dt>State &amp; data</dt><dd><ul><li>Redux Toolkit</li><li>RTK Query</li><li>React Query</li><li>Zod</li><li>Highcharts</li><li>ApexCharts</li></ul></dd></div>
-            <div><dt>Architecture</dt><dd><ul><li>Design systems</li><li>Design tokens</li><li>Component libraries</li><li>Micro-frontends</li><li>Role-based access control</li></ul></dd></div>
-            <div><dt>Build &amp; delivery</dt><dd><ul><li>Vite</li><li>Bun</li><li>tsup</li><li>GitLab CI</li><li>Bash</li><li>Docker</li><li>Private npm registry</li></ul></dd></div>
-            <div><dt>Quality</dt><dd><ul><li>WCAG AA accessibility</li><li>ESLint</li><li>Biome</li><li>Automated style &amp; contrast tests</li><li>Storybook</li><li>sitespeed.io</li><li>Playwright</li></ul></dd></div>
-            <div><dt>Auth</dt><dd><ul><li>NextAuth.js</li><li>Keycloak</li></ul></dd></div>
-            <div><dt>Back end</dt><dd><ul><li>Python</li><li>FastAPI</li></ul></dd></div>
-            <div><dt>Workbench</dt><dd><ul><li>Git</li><li>Claude Code plugins, skills and agents</li></ul></dd></div>
-          </dl>
+          <h3>Code &amp; back end</h3>
+          <ul class="run"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>PHP (Laravel)</li><li>Node.js</li><li>FastAPI</li></ul>
         </div>
         <div>
-          <h2>Certificates</h2>
-          <ul class="pubs"><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/ec198e09ed6cb214f9b90a384d333b542d27e6eb">Introduction to Docker</a></li><li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/d09b5d068478ae139e4e703c405a9e55e1098469">Introduction to Kubernetes</a></li></ul>
-          <p class="by">DataCamp, 2026</p>
-          <h2>Languages</h2>
-          <div class="plain">
-            <p><b>English</b> · IELTS 7.5</p>
-            <p><b>Bangla</b> · Native</p>
-          </div>
+          <h3>Front end</h3>
+          <ul class="run"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Sass</li><li>Ant Design</li><li>shadcn/ui</li></ul>
+        </div>
+        <div>
+          <h3>State, forms &amp; charts</h3>
+          <ul class="run"><li>Redux Toolkit</li><li>RTK Query</li><li>React Query</li><li>Zod</li><li>Formik</li><li>Highcharts</li><li>ApexCharts</li></ul>
+        </div>
+        <div>
+          <h3>Architecture</h3>
+          <ul class="run"><li>Design systems</li><li>Design tokens</li><li>Component libraries</li><li>Monorepos</li><li>Micro-frontends</li><li>Role-based access control</li></ul>
+        </div>
+        <div>
+          <h3>Build &amp; tools</h3>
+          <ul class="run"><li>Vite</li><li>Bun</li><li>Webpack</li><li>tsup</li><li>GitLab CI</li><li>Docker</li><li>Git</li><li>Private npm registry</li><li>Claude Code plugins, skills and agents</li></ul>
+        </div>
+        <div>
+          <h3>Quality &amp; security</h3>
+          <ul class="run"><li>WCAG AA accessibility</li><li>Storybook</li><li>Playwright</li><li>ESLint</li><li>Biome</li><li>sitespeed.io</li><li>Content Security Policy</li><li>NextAuth.js</li><li>Keycloak</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="certificates">
+      <h2>Certificates &amp; languages</h2>
+      <div class="groups">
+        <div>
+          <h3>DataCamp · 2026</h3>
+          <p><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/ec198e09ed6cb214f9b90a384d333b542d27e6eb">Introduction to Docker</a></p>
+        </div>
+        <div>
+          <h3>DataCamp · 2026</h3>
+          <p><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/d09b5d068478ae139e4e703c405a9e55e1098469">Introduction to Kubernetes</a></p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <p>English (IELTS 7.5) and Bangla (native)</p>
         </div>
       </div>
     </section>

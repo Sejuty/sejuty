@@ -357,13 +357,13 @@ section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
 .featured .also { font-size: 15px; color: var(--ink-soft); }
 .swap { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
 .swap :is(th, td) { width: 50%; padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px dotted var(--hairline); }
-.swap th, .groups h4 { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.swap th, .groups :is(h3, h4) { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 .swap td:first-child { color: var(--ink-soft); }
 .swap td:last-child { position: relative; padding: 9px 0 9px 26px; }
 .swap th:last-child { padding-left: 26px; }
 .swap td:last-child::before { content: '→' / ''; position: absolute; left: 0; color: var(--sepia); }
 .groups { display: grid; gap: 24px 32px; }
-.groups h4 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px dotted var(--hairline); }
+.groups :is(h3, h4) { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px dotted var(--hairline); }
 .row > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .work h3 { font: 26px/1.15 var(--display); margin: 0; }
 .work h3 span { display: block; font-style: italic; font-size: .7em; line-height: 1.4; color: var(--ink-soft); }
@@ -386,25 +386,10 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .pubs li { padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; }
 .pubs .venue { font-style: italic; }
-/* Skills & certificates: set like a book index — mono label, dotted leader, then items run on with sepia middle dots. */
-.index { --label: 170px; margin: 0; display: grid; gap: 18px; }
-.index > div { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline; }
-.index dt {
-  display: flex; align-items: baseline; gap: 10px; padding-right: 14px;
-  font: 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
-}
-.index dt::after { content: ''; flex: 1; min-width: 16px; border-bottom: 1px dotted var(--ochre); transform: translateY(-3px); }
-.index dd { margin: 0; }
-.index ul { list-style: none; margin: 0; padding: 0; display: inline; }
-.index li { display: inline; }
-/* the trailing space gives lines a place to wrap (the <li>s have no whitespace between them); the dot stays at the line end */
-.index li + li::before { content: '\00b7\0020'; color: var(--sepia); font-weight: 600; margin-left: .45em; word-spacing: .2em; }
-.cols { display: grid; gap: 44px 56px; }
-.cols h2:not(:first-child) { margin-top: 40px; }
-.by { margin: 10px 0 0; font-size: 15px; font-style: italic; color: var(--ink-faint); }
-.plain p { margin: 0; }
-.plain b { font-family: var(--display); }
-.plain { display: grid; gap: 12px; }
+/* skills: items run on with sepia middle dots; a name never splits across lines, and the dot stays at the line end */
+.run { display: flex; flex-wrap: wrap; column-gap: .45em; list-style: none; margin: 0; padding: 0; }
+.run li:not(:last-child)::after { content: '\00b7' / ''; margin-left: .45em; color: var(--sepia); font-weight: 600; }
+.groups p { margin: 0; }
 #contact p { overflow-wrap: anywhere; }
 .note { font: 12px/1.5 var(--mono); color: var(--ink-faint); margin-top: 48px; border-top: 1px solid var(--hairline); padding-top: 14px; }
 
@@ -430,21 +415,16 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
   .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featured article:not(.half) { grid-column: 1 / -1; }
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cols { grid-template-columns: minmax(0, 1fr) 250px; }
   aside.detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; align-items: start; }
   aside.detail > :not(ul) { grid-column: 1; }
   aside.detail ul.pts { grid-column: 2; grid-row: 1 / span 3; }
 }
 
-/* Phones: the index label sits above its items and the leader goes away. */
+/* Phones: the header wraps, and a project row puts its description under its name. */
 @media (max-width: 600px) {
   /* header: name and theme button share the first line, the section links wrap below */
   header.top nav:not(.switch) { order: 1; margin-left: 0; }
   .switch { margin-left: auto; }
   .row summary { grid-template-columns: 1em minmax(0, 1fr) auto; }
   .row summary > span:not(.when) { grid-area: 2 / 2 / auto / -1; }
-  .index { gap: 16px; }
-  .index > div { grid-template-columns: minmax(0, 1fr); }
-  .index dt { margin-bottom: 2px; padding-right: 0; }
-  .index dt::after { display: none; }
 }

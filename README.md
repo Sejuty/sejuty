@@ -45,7 +45,7 @@ I build fast, accessible web apps for international AdTech and FinTech teams, an
 
 - ⚡ Cut build time by **75%** by moving the Improve Digital Console (Azerion) from Webpack to Vite and Bun
 - 🧩 Started and co-develop a shared UI library used by **3 ad tech platforms**
-- 🏛️ Created **Plinth**, a design system for internal tools with a rule checker and a gated AI build process, used in **3+** projects
+- 🏛️ Created **Plinth**, a design system for internal tools that works with any UI framework, with a rule checker and a gated AI build process, used in **3+** projects
 - 🎨 Design tokens with automated **WCAG AA** contrast tests
 - 💰 Frontend architecture for **NetCapital**, Azerion's invoice-financing platform
 - 📦 Published **[VivaKits](https://www.npmjs.com/package/vivakit)**, an accessible React component library on npm
