@@ -235,7 +235,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       let y = TOP + ROLE_ROOM
       TRACKS.forEach((t, i) => {
         const prev = TRACKS[i - 1]
-        if (prev) y += ROW + (prev.kind === 'eng' ? ENG_GAP : 0) + (t.kind === 'research' ? (prev.kind === 'research' ? RESEARCH_GAP : 10) : 0)
+        if (prev) y += ROW + (prev.id === 'eng' ? ENG_GAP : 0) + (t.kind === 'research' ? (prev.kind === 'research' ? RESEARCH_GAP : 10) : 0)
         tracks.get(t.id)!.cross = y
       })
       for (const n of nodes) setLabel(n, n.label, false)
@@ -313,17 +313,31 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
     // major stops claim label room first; minor stops keep their labels hidden until hovered, focused or selected
     for (const tv of tracks.values()) {
       const lane = nodes.filter(n => n.track === tv.t.id).sort((p, q) => Number(!!p.minor) - Number(!!q.minor) || p.x - q.x)
-      const taken: Record<'below' | 'above', [number, number][]> = { below: [], above: [] }
-      const free = (side: 'below' | 'above', l: number, r: number) => taken[side].every(([a, b]) => r + 10 <= a || l >= b + 10)
-      for (const n of lane) {
-        const w = n.txt.getComputedTextLength() * SELECTED_TEXT_SCALE
-        // keep the label inside the map: centred under the dot unless that would cross an edge
-        const l = Math.max(GUTTER - 20, Math.min(n.x - w / 2, W - 4 - w))
-        const side: Side = free('below', l, l + w) ? 'below' : free('above', l, l + w) ? 'above' : 'below'
-        const fits = !n.minor && free(side, l, l + w) // minor stops stay unlabelled on wide screens, to keep the rows calm
-        n.el.classList.toggle('quiet', !!n.minor && !fits)
-        if (fits || !n.minor) taken[side].push([l, l + w])
-        attrs(n.txt, { x: l + w / 2 - n.x, y: side === 'below' ? R + 18 : -(R + 10), 'text-anchor': 'middle' })
+      const plan = (leanFirst: boolean) => {
+        const taken: Record<'below' | 'above', [number, number][]> = { below: [], above: [] }
+        const free = (side: 'below' | 'above', l: number, r: number) => taken[side].every(([a, b]) => r + 10 <= a || l >= b + 10)
+        let allFit = true
+        const places = lane.map((n, i) => {
+          const w = n.txt.getComputedTextLength() * SELECTED_TEXT_SCALE
+          // keep the label inside the map
+          const inside = (l: number) => Math.max(GUTTER - 20, Math.min(l, W - 4 - w))
+          // centred under or over the dot; where neighbours leave no room for that, starting or ending at the dot
+          const starts = [n.x - w / 2, n.x - R, n.x + R - w]
+          if (leanFirst && i === 0) starts.reverse()
+          const spots = starts.flatMap(l => (['below', 'above'] as const).map(side => ({ l: inside(l), side })))
+          const spot = spots.find(p => free(p.side, p.l, p.l + w))
+          const { l, side } = spot ?? spots[0]
+          if (!n.minor) { taken[side].push([l, l + w]); allFit &&= !!spot }
+          return { n, side, x: l + w / 2 - n.x }
+        })
+        return { places, allFit }
+      }
+      // a crowded track: let its first label lean back, away from the others
+      let best = plan(false)
+      if (!best.allFit) { const lean = plan(true); if (lean.allFit) best = lean }
+      for (const { n, side, x } of best.places) {
+        n.el.classList.toggle('quiet', !!n.minor) // minor stops stay unlabelled on wide screens, to keep the rows calm
+        attrs(n.txt, { x, y: side === 'below' ? R + 18 : -(R + 10), 'text-anchor': 'middle' })
         setSide(n, side)
       }
     }
@@ -358,7 +372,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       const yr = todayYear(), lo = vertical ? 0 : 22, hi = vertical ? W : by - 2
       const running = [...tracks.values()].filter(tv => tv.t.to === null || tv.t.to > yr)
       // the open role bracket's arrow also runs past today, just above the engineering track
-      const lanes = [lo, ...running.map(tv => tv.cross), ...(vertical ? [] : running.filter(tv => tv.t.kind === 'eng').map(tv => tv.cross - ROLE_RISE)), hi].sort((a, b) => a - b)
+      const lanes = [lo, ...running.map(tv => tv.cross), ...(vertical ? [] : running.filter(tv => tv.t.id === 'eng').map(tv => tv.cross - ROLE_RISE)), hi].sort((a, b) => a - b)
       let mid = (lo + hi) / 2, gap = 0
       for (let i = 1; i < lanes.length; i++) if (lanes[i] - lanes[i - 1] > gap) { gap = lanes[i] - lanes[i - 1]; mid = (lanes[i] + lanes[i - 1]) / 2 }
       gAxis.append(text('incognita', 'Terra incognita', vertical
@@ -451,7 +465,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
   }
 
   function drawSpans() {
-    const engCross = [...tracks.values()].find(tv => tv.t.kind === 'eng')!.cross
+    const engCross = tracks.get('eng')!.cross
     for (const sp of spans) {
       const s = along(sp.from), e = sp.to === null ? a1 : along(sp.to)
       let d: string

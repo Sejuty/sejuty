@@ -15,7 +15,7 @@
   <a href="mailto:nishat.tafannum00@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I build fast, accessible web apps for international AdTech and FinTech teams, and lead the design systems and shared component libraries behind them. 3+ years, fully remote, based in Dhaka 🇧🇩. I also research machine learning: choosing models by more than accuracy, fairness, and Bangla.
+I build fast, accessible web apps for international AdTech and FinTech teams, and the design systems and shared component libraries behind them. 3+ years, fully remote, based in Dhaka 🇧🇩. I also research machine learning: choosing models by more than accuracy, fairness, and Bangla.
 
 ### 🛠️ Tech I work with
 
@@ -44,7 +44,8 @@ I build fast, accessible web apps for international AdTech and FinTech teams, an
 ### ✨ Highlights
 
 - ⚡ Cut build time by **75%** by moving the Improve Digital Console (Azerion) from Webpack to Vite and Bun
-- 🧩 Lead a shared UI library used by **3 ad tech platforms**, built from **49** reusable React pieces
+- 🧩 Started and co-develop a shared UI library used by **3 ad tech platforms**
+- 🏛️ Created **Plinth**, a design system for internal tools with a rule checker and a gated AI build process, used in **3+** projects
 - 🎨 Design tokens with automated **WCAG AA** contrast tests
 - 💰 Frontend architecture for **NetCapital**, Azerion's invoice-financing platform
 - 📦 Published **[VivaKits](https://www.npmjs.com/package/vivakit)**, an accessible React component library on npm

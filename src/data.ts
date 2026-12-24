@@ -6,7 +6,7 @@
 //    (drawn as brackets under the engineering track).
 //  - NODES are the stations: projects, placed on their track at the time they happened.
 
-export type TrackId = 'auth' | 'multi' | 'bias' | 'edu' | 'eng'
+export type TrackId = 'auth' | 'multi' | 'bias' | 'edu' | 'tool' | 'eng'
 export type TrackKind = 'edu' | 'eng' | 'research'
 
 export interface Track {
@@ -52,6 +52,7 @@ export interface PathNode extends Detail {
 /** Listed top to bottom as they appear on wide screens. */
 export const TRACKS: Track[] = [
   { id: 'eng', label: 'Engineering', kind: 'eng', from: 2023.08, to: null, branch: { from: 'edu', label: 'first job' } },
+  { id: 'tool', label: 'Tooling', kind: 'eng', from: 2026.6, to: null, branch: { from: 'eng', label: 'building for builders' } },
   { id: 'edu', label: 'Education', kind: 'edu', from: 2019.0, to: 2024.0, span: 'bsc' },
   { id: 'bias', label: 'Bias & fairness', kind: 'research', from: 2024.0, to: null, branch: { from: 'edu', label: 'thesis' } },
   { id: 'multi', label: 'Vision', kind: 'research', from: 2026.2, to: null },
@@ -64,14 +65,14 @@ export const SPANS: PathSpan[] = [
     pts: ['Graduated with a CGPA of 3.77 out of 4.00, one of 3 students out of 51 with grade A',
       'Coursework in machine learning, artificial intelligence, data science, statistics and probability, calculus, and linear and abstract algebra',
       'Undergraduate thesis on gender bias detection in Bengali text, which became the WoNBias dataset'] },
-  { id: 'assoc', kind: 'role', from: 2023.08, to: 2023.55, label: 'Associate SE', when: 'Role · Vivasoft · Feb–Jul 2023',
+  { id: 'assoc', kind: 'role', from: 2023.08, to: 2023.55, label: 'Associate SE', when: 'Role · Vivasoft (also my university internship) · Feb–Jul 2023',
     text: 'My first engineering role, building front-end features for client products while still at university.',
-    pts: ['Built reusable React UI components that made up about 60% of a platform’s shared component library',
-      'Built the Menu v2 feature for Klikit, a restaurant management platform',
+    pts: ['Built about 60% of the component library of Klikit, a restaurant management platform',
+      'Built the time-slot view and image uploader for its Menu v2',
       'Left the role to complete the final year of my B.Sc.'] },
   { id: 'l1', kind: 'role', from: 2024.17, to: null, label: 'Software Engineer L-1, Vivasoft', short: 'SE L-1, Vivasoft', when: 'Role · Vivasoft · Mar 2024–present',
     text: 'Front-end engineer delivering React, Next.js and TypeScript applications to international ad tech and fintech clients, fully remote. I now lead front-end work for Azerion’s ad tech platforms.',
-    pts: ['Lead shared component libraries, design systems and build-tool migrations across client projects',
+    pts: ['Build shared component libraries and design systems, and lead build-tool migrations, across client projects',
       'Built role-based access control, multi-step workflows and interactive data visualizations; improved component rendering performance by 25%',
       'Led NetCapital’s front-end team of 2 junior developers from Sep 2025',
       'Review code, mentor junior developers, and work directly with client teams on requirements and delivery'] },
@@ -79,9 +80,10 @@ export const SPANS: PathSpan[] = [
 
 export const NODES: PathNode[] = [
   { id: 'klikit', track: 'eng', year: 2023.3, within: 'assoc', label: 'Klikit', when: 'Project · Vivasoft (Associate SE) · Feb–Jul 2023',
-    text: 'A restaurant management platform, where I built the Menu v2 feature.',
-    pts: ['Built an interactive view of a restaurant’s service time slots',
-      'Used service workers to keep it fast across devices'] },
+    text: 'A platform where restaurants manage their menus and their online orders from several delivery apps in one place.',
+    pts: ['Built the time-slot view for Menu v2: a colour-coded week that shows when each menu is available',
+      'Built the image uploader for menu items: up to 8 photos, resized automatically during upload',
+      'Built about 60% of its component library, including a tooltip, a dropdown, file inputs and a nested sidebar'] },
   { id: 'weselect', track: 'eng', year: 2024.2, within: 'l1', minor: true, label: 'WeSelect', when: 'Project · Vivasoft (SE L-1) · 2024',
     text: 'A campaign and data analysis application.',
     pts: ['Built the applicant tracking (ATS), campaign, company and user features',
@@ -124,10 +126,28 @@ export const NODES: PathNode[] = [
   { id: 'imp', track: 'eng', year: 2026.25, within: 'l1', label: 'Improve Digital', when: 'Project · Vivasoft (SE L-1) · Apr 2026–present',
     text: 'Leading the front-end modernization of an ad tech platform’s Console, Publisher and Marketplace products.',
     pts: ['Migrated Webpack to Vite and npm to Bun, cutting build time by 75%, and moved styling from Bootstrap to a prefixed Tailwind system across 2 platforms',
-      'Authored 49 shared React building blocks, including a data table that replaced jQuery DataTables in 15+ modules, and started a component library now shared by 3 platforms',
-      'Built a design system whose tokens enforce themselves in code, checked by 13 automated accessibility and style tests',
-      'Made the Console and the shared library work under a strict Content Security Policy, and added a browser performance check to merge requests'] },
-  { id: 'queslog', track: 'eng', year: 2026.93, minor: true, label: 'ques-log', when: 'Personal project · Dec 2026',
+      'Authored 49 shared React building blocks, including a data table that replaced jQuery DataTables in 15+ modules, while cutting the codebase by a net ~7k lines',
+      'Made one token file drive every colour and font size, checked by 13 automated accessibility and style tests',
+      'Loaded only the chart types in use instead of the full 605 kB library, cut the main font file by 60%, and made the Console work under a strict Content Security Policy'] },
+  { id: 'azui', track: 'tool', year: 2026.63, within: 'l1', label: 'az-ui-components', short: 'UI library', when: 'Project · Vivasoft (SE L-1) · Aug 2026–present',
+    text: 'The UI library shared by three of Azerion’s ad tech platforms. I started it, and now co-develop it with a small team.',
+    pts: ['Created 4 of its 5 packages: navigation, base components, sign-in pages and design tokens',
+      'Built 4 complete sign-in pages, and one typed token source that feeds both Ant Design and Tailwind',
+      'Made the components work under a strict Content Security Policy, with tests that guard it',
+      'Now building its next set of blocks: an error page, a stat card and a filter bar'] },
+  { id: 'plinth', track: 'tool', year: 2026.82, within: 'l1', label: 'Plinth', when: 'Project · Azerion internal tools · Oct 2026–present',
+    text: 'A design system, a rule checker and an AI build process in one, so internal tools look and behave the same. Used in 3+ projects, and planned for all of Azerion’s internal tools.',
+    pts: ['A 7-stage process where a script, not the AI, decides whether a stage has passed',
+      'One source of design tokens for Ant Design, MUI, Tailwind, plain CSS and Figma, which refuses colours that are hard to read',
+      '8 page types, 29 numbered rules, and reviewers that never see the builder’s notes',
+      '155 automated tests, and a 13-task benchmark for the AI’s output'] },
+  { id: 'automation', track: 'tool', year: 2026.9, within: 'l1', label: 'Automation', when: 'Project · Vivasoft (SE L-1) · Nov 2026–present',
+    text: 'If a step is repeated and has clear rules, a script should do it and a person should approve it.',
+    pts: ['Built the first version of the UI library’s release tool, tested against a fake GitLab so no test can publish by accident',
+      'Added a browser speed test to merge requests that logs in and measures only the key pages a change affects',
+      'Built a Claude Code command that plans, builds and reviews Console screens against its design system',
+      'Set up the UI library’s shared workspace for AI agents from the company template, with checks that run before an agent hands work back'] },
+  { id: 'queslog', track: 'tool', year: 2026.94, minor: true, label: 'ques-log', when: 'Personal project · Dec 2026',
     text: 'A Claude Code plugin that frames your own questions in long sessions, lists them, and jumps back to any of them.',
     pts: ['Published under the MIT licence and installable from its own marketplace',
       'Strips terminal control characters from messages; 10 stress tests feed it hostile input',
@@ -181,6 +201,6 @@ export const NODES: PathNode[] = [
  * year, get the most room. The last knot must stay ahead of today, or the "today" line sticks to the map's edge:
  * add a year here (and to TICKS) before it runs out.
  */
-export const AXIS: [number, number][] = [[2018.4, 0], [2023, 0.6], [2024, 1.3], [2025, 2.85], [2026, 3.85], [2027, 5.6], [2028, 6.3]]
+export const AXIS: [number, number][] = [[2018.4, 0], [2023, 0.6], [2024, 1.3], [2025, 2.85], [2026, 3.85], [2027, 6.25], [2028, 6.95]]
 export const AXIS_BREAK = 2021.4
 export const TICKS = [2019, 2023, 2024, 2025, 2026, 2027]
