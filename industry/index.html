@@ -65,15 +65,17 @@
     <!-- Selected work. The map's detail panel tells the same projects in src/data.ts; shortcut: the two are kept in sync by hand -->
     <section class="sec" id="work">
       <h2>Featured work</h2>
+      <!-- the role is said once here; projects show only their dates, unless the role was a different one -->
+      <p class="lead">I’ve been a Software Engineer L-1 at Vivasoft since March 2024, building for its clients.</p>
       <!-- each project keeps its name, date and main result in the same place; what's under them follows the kind of work it was -->
       <div class="work featured">
         <article>
           <header>
             <h3>Improve Digital <span>ad tech Console, for Azerion</span></h3>
             <p class="result"><b>−75%</b> build time</p>
-            <p class="when">Software Engineer L-1, Vivasoft · Apr 2026 – present</p>
+            <p class="when"><span>Apr 2026 – present</span></p>
+            <p class="what">A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
           </header>
-          <p>A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
           <table class="swap">
             <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
@@ -91,9 +93,9 @@
           <header>
             <h3>Plinth <span>design system for internal tools, Azerion</span></h3>
             <p class="result"><b>3+</b> projects using it</p>
-            <p class="when">Creator and maintainer · Oct 2026 – present</p>
+            <p class="when">Creator and maintainer&nbsp;· <span>Oct 2026 – present</span></p>
+            <p class="what">Makes every internal tool look and behave the same, whichever UI framework it is built with. Planned for all of Azerion’s internal tools.</p>
           </header>
-          <p>Plinth makes every internal tool look and behave the same, whichever UI framework it is built with. It is a design system, a rule checker and an AI build process in one, planned for all of Azerion’s internal tools.</p>
           <div class="groups">
             <div>
               <h4>Design system</h4>
@@ -130,7 +132,7 @@
           <header>
             <h3>az-ui-components <span>shared UI library, Azerion</span></h3>
             <p class="result"><b>4 of 5</b> packages created</p>
-            <p class="when">Software Engineer L-1, Vivasoft · Aug 2026 – present</p>
+            <p class="when"><span>Aug 2026 – present</span></p>
           </header>
           <p>Three ad tech platforms each had their own copy of the same navigation, sign-in pages and colours. I started the library that replaces them, and now co-develop it with a small team.</p>
           <ul class="pts">
@@ -143,7 +145,7 @@
         <article class="half">
           <header>
             <h3>NetCapital <span>invoice financing, in-house at Azerion</span></h3>
-            <p class="when">Software Engineer L-1, Vivasoft · Aug 2025 – Mar 2026</p>
+            <p class="when"><span>Aug 2025 – Mar 2026</span></p>
           </header>
           <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
           <ul class="pts">
@@ -162,7 +164,7 @@
         <details class="row">
           <summary><h3>Automation</h3> <span>releases, speed checks and AI agents</span> <span class="when">2026 – now</span></summary>
           <div>
-            <p class="when">Software Engineer L-1, Vivasoft · Nov 2026 – present</p>
+            <p class="when">Nov 2026 – present</p>
             <p>If a step is repeated and has clear rules, a script should do it and a person should approve it.</p>
             <ul class="pts">
               <li>Releases: built the first version of the UI library’s release tool. It checks that everything is ready, prepares the branch, tags it, watches the publishing pipeline and opens the follow-up merge request</li>
@@ -178,7 +180,7 @@
         <details class="row">
           <summary><h3>PiHR</h3> <span>60+ HR reports, in three languages</span> <span class="when">2024</span></summary>
           <div>
-            <p class="when">Software Engineer L-1, Vivasoft · May – Oct 2024</p>
+            <p class="when">May – Oct 2024</p>
             <p>Reporting and forms across the HR modules of a micro-frontend product: one app made of separately built parts.</p>
             <ul class="pts">
               <li>Integrated 60+ reports through a micro-frontend architecture with shared components</li>
@@ -191,7 +193,7 @@
         <details class="row">
           <summary><h3>VivaKits</h3> <span>accessible React components on npm</span> <span class="when">2024</span></summary>
           <div>
-            <p class="when">Software Engineer L-1, Vivasoft · Mar – Jun 2024</p>
+            <p class="when">Mar – Jun 2024</p>
             <p>Accessible React components, started alongside PiHR and <a href="https://www.npmjs.com/package/vivakit">published on npm</a> for anyone to use.</p>
             <ul class="pts">
               <li>Designed and published Input, Select, OTP, Skeleton and Switch components</li>

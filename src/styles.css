@@ -346,14 +346,15 @@ section.sec::before {
 }
 section.sec.sec-wide { max-width: none; }
 section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
+.lead { margin: 0 0 20px; color: var(--ink-soft); }
 /* featured work: name, date and main result always sit in the same place; the body differs by project */
 .featured { display: grid; column-gap: 48px; }
 .featured article { display: grid; gap: 14px; align-content: start; padding-block: 28px 36px; border-top: 1px solid var(--hairline); min-width: 0; }
 .featured header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; }
-.featured .when { grid-column: 1 / -1; }
+.featured :is(.when, .what) { grid-column: 1 / -1; }
+.featured .when span { white-space: nowrap; } /* a date never splits, and its dot stays on the line above */
 .featured .result { text-align: right; font-size: 15px; line-height: 1.3; color: var(--ink-soft); }
 .featured .result b { display: block; font: 400 32px/1.05 var(--display); color: var(--sepia); }
-.featured article > p:not(.stack) { max-width: 68ch; }
 .featured .also { font-size: 15px; color: var(--ink-soft); }
 .swap { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
 .swap :is(th, td) { width: 50%; padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px dotted var(--hairline); }
@@ -423,6 +424,11 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 @media (min-width: 900px) {
   .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featured article:not(.half) { grid-column: 1 / -1; }
+  /* the description sits beside the name, starting on the second of the three columns .groups uses */
+  .featured article:not(.half) header { grid-template-columns: calc((100% - 64px) / 3) minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 32px; }
+  .featured article:not(.half) .when { grid-area: 2 / 1; padding-bottom: 10px; }
+  .featured article:not(.half) .what { grid-area: 1 / 2 / span 2; }
+  .featured article:not(.half) .result { grid-area: 1 / 3 / span 2; }
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   aside.detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; align-items: start; }
   aside.detail > :not(ul) { grid-column: 1; }
