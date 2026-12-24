@@ -386,6 +386,15 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .pubs li { padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; }
 .pubs .venue { font-style: italic; }
+/* skills: set like a book index: small label, dotted leader, then the items */
+.index { --label: 240px; margin: 0; display: grid; gap: 18px; }
+.index > div { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline; }
+.index dt {
+  display: flex; align-items: baseline; gap: 10px; padding-right: 14px;
+  font: 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
+}
+.index dt::after { content: ''; flex: 1; min-width: 16px; border-bottom: 1px dotted var(--ochre); transform: translateY(-3px); }
+.index dd { margin: 0; }
 /* skills: items run on with sepia middle dots; a name never splits across lines, and the dot stays at the line end */
 .run { display: flex; flex-wrap: wrap; column-gap: .45em; list-style: none; margin: 0; padding: 0; }
 .run li:not(:last-child)::after { content: '\00b7' / ''; margin-left: .45em; color: var(--sepia); font-weight: 600; }
@@ -425,6 +434,10 @@ section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
   /* header: name and theme button share the first line, the section links wrap below */
   header.top nav:not(.switch) { order: 1; margin-left: 0; }
   .switch { margin-left: auto; }
+  .index { gap: 16px; }
+  .index > div { grid-template-columns: minmax(0, 1fr); }
+  .index dt { margin-bottom: 2px; padding-right: 0; }
+  .index dt::after { display: none; }
   .row summary { grid-template-columns: 1em minmax(0, 1fr) auto; }
   .row summary > span:not(.when) { grid-area: 2 / 2 / auto / -1; }
 }
