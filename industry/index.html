@@ -65,109 +65,91 @@
     <!-- Selected work. The map's detail panel tells the same projects in src/data.ts; shortcut: the two are kept in sync by hand -->
     <section class="sec" id="work">
       <h2>Featured work</h2>
-      <div class="work">
+      <!-- each project keeps its name, date and main result in the same place; what's under them follows the kind of work it was -->
+      <div class="work featured">
         <article>
-          <div>
+          <header>
             <h3>Improve Digital <span>ad tech Console, for Azerion</span></h3>
+            <p class="result"><b>−75%</b> build time</p>
             <p class="when">Software Engineer L-1, Vivasoft · Apr 2026 – present</p>
-            <p>A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
-            <p class="stack">React · TypeScript · Vite · Bun · Tailwind CSS · Ant Design · ApexCharts · Laravel</p>
-          </div>
-          <div>
-            <ul class="pts">
-              <li>Moved the build from Webpack to Vite and npm to Bun, cutting build time by 75%</li>
-              <li>Wrote 49 shared React building blocks: 26 components, 7 hooks, 12 utilities and 4 chart wrappers</li>
-              <li>Built a React data table that replaced jQuery DataTables in 15+ modules, over 3 phased releases</li>
-            </ul>
-            <details class="more">
-              <summary>More details<span class="sr"> about Improve Digital</span></summary>
-              <ul class="pts">
-                <li>Replaced Bootstrap with a prefixed Tailwind system across 2 platforms, so old and new styles don’t clash</li>
-                <li>Made one token file drive every colour and font size, replacing 40 hard-coded colour copies and 115 one-off sizes, guarded by 13 automated accessibility and style tests</li>
-                <li>Loaded only the chart types in use instead of the full 605 kB chart library, and cut the main font file by 60%</li>
-                <li>Added a personal number format setting across dashboards, tables and charts</li>
-                <li>Made the Console work under a strict Content Security Policy, a browser rule that blocks injected code</li>
-                <li>Left the codebase a net ~7k lines smaller</li>
-              </ul>
-            </details>
-          </div>
+          </header>
+          <p>A large, older ad tech product with slow builds, mixed styling and many jQuery pages. I lead its front-end modernisation.</p>
+          <table class="swap">
+            <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>Webpack and npm</td><td>Vite and Bun</td></tr>
+              <tr><td>jQuery DataTables</td><td>One React data table, in 15+ modules</td></tr>
+              <tr><td>Bootstrap</td><td>A Tailwind system, on 2 platforms</td></tr>
+              <tr><td>40 hard-coded copies of the colours</td><td>One token file, guarded by 13 automated tests</td></tr>
+              <tr><td>The full 605 kB chart library</td><td>Only the chart types in use</td></tr>
+            </tbody>
+          </table>
+          <p class="also">I also wrote 49 shared React building blocks, and made the Console work under a strict Content Security Policy, a browser rule that blocks injected code.</p>
+          <p class="stack">React · TypeScript · Vite · Bun · Tailwind CSS · Ant Design · ApexCharts · Laravel</p>
         </article>
         <article>
-          <div>
+          <header>
             <h3>Plinth <span>design system for internal tools, Azerion</span></h3>
+            <p class="result"><b>3+</b> projects using it</p>
             <p class="when">Creator and maintainer · Oct 2026 – present</p>
-            <p>Internal tools are built by many people, and now by AI too, so each one ends up different. Plinth is a design system, a rule checker and an AI build process in one. It is used in 3+ projects, and planned for all of Azerion’s internal tools.</p>
-            <p class="stack">Node.js · Claude Code plugin · Design tokens · JSON Schema · Tailwind CSS · Ant Design · MUI · GitLab CI</p>
-          </div>
-          <div>
-            <ul class="pts">
-              <li>Designed a 7-stage process, from plan to verify, where a script and not the AI decides whether a stage has passed. If the code changes later, the old pass no longer counts</li>
-              <li>Built one source of design tokens that generates themes for Ant Design 5 and 6, MUI, Tailwind 3 and 4 and plain CSS, plus a standard token file for Figma</li>
-              <li>Defined 8 page types, such as queue, explorer, report and wizard, each with a guide, limits and a machine-checked page spec</li>
-            </ul>
-            <details class="more">
-              <summary>More details<span class="sr"> about Plinth</span></summary>
+          </header>
+          <p>Internal tools are built by many people, and now by AI too, so each one ends up different. Plinth is a design system, a rule checker and an AI build process in one, planned for all of Azerion’s internal tools.</p>
+          <div class="groups">
+            <div>
+              <h4>Design system</h4>
               <ul class="pts">
-                <li>Wrote 29 numbered design rules: scripts check what can be measured, and reviewers judge the rest</li>
-                <li>Made the generator refuse unsafe colours: it tests text contrast in both themes, and keeps chart colours apart for three kinds of colour blindness</li>
-                <li>Let each tool bring its own brand from two values; a brand colour that is hard to read is refused, and the nearest safe one suggested</li>
-                <li>Split the AI’s work into 16 skills and 3 agents. The two reviewers never see the builder’s notes, so their reviews stay independent</li>
-                <li>Made it ask instead of guess: open questions and three simple layouts come before any code</li>
-                <li>Made it learn carefully: a lesson seen 3 times becomes a proposal, and only a person can turn it into a rule</li>
-                <li>Designed 8 reference components, dark and light themes, and compact spacing</li>
-                <li>Built a baseline, so an older project is only held to the rules for new code</li>
-                <li>Built a live local dashboard that shows every stage and agent, and takes answers to the AI’s questions</li>
-                <li>Covered the scripts with 155 automated tests, and built a 13-task benchmark for the AI’s output</li>
-                <li>Limits: made for screens 992px and wider, with no right-to-left support yet</li>
+                <li>One token source that themes Ant Design, MUI, Tailwind and plain CSS</li>
+                <li>A brand colour that is hard to read is refused, and a safe one suggested</li>
+                <li>8 page types, each with a machine-checked spec</li>
               </ul>
-            </details>
+            </div>
+            <div>
+              <h4>Rules &amp; checks</h4>
+              <ul class="pts">
+                <li>29 numbered design rules: scripts check what can be measured, reviewers judge the rest</li>
+                <li>Older projects are only held to the rules for new code</li>
+                <li>155 automated tests cover the scripts</li>
+              </ul>
+            </div>
+            <div>
+              <h4>AI process</h4>
+              <ul class="pts">
+                <li>7 stages, from plan to verify: a script, not the AI, decides if each has passed</li>
+                <li>16 skills and 3 agents; the two reviewers never see the builder’s notes</li>
+                <li>Open questions and three simple layouts come before any code</li>
+              </ul>
+            </div>
           </div>
+          <p class="also">Limits: made for screens 992px and wider, with no right-to-left support yet.</p>
+          <p class="stack">Node.js · Claude Code plugin · Design tokens · JSON Schema · Tailwind CSS · Ant Design · MUI · GitLab CI</p>
         </article>
-        <article>
-          <div>
+        <article class="half">
+          <header>
             <h3>az-ui-components <span>shared UI library, Azerion</span></h3>
+            <p class="result"><b>4 of 5</b> packages created</p>
             <p class="when">Software Engineer L-1, Vivasoft · Aug 2026 – present</p>
-            <p>Three ad tech platforms each had their own copy of the same navigation, sign-in pages and colours. I started the library that replaces them, and now co-develop it with a small team.</p>
-            <p class="stack">React · TypeScript · Ant Design · Tailwind CSS · Bun · tsup · Storybook · GitLab CI</p>
-          </div>
-          <div>
-            <ul class="pts">
-              <li>Started the codebase and created 4 of its 5 packages: navigation, base components, sign-in pages and design tokens</li>
-              <li>Built the sign-in package: 4 complete pages for login, forgot password, set password and verify email</li>
-              <li>Built the first version of the token package: one typed source for colour, spacing and type that feeds both Ant Design and Tailwind</li>
-            </ul>
-            <details class="more">
-              <summary>More details<span class="sr"> about az-ui-components</span></summary>
-              <ul class="pts">
-                <li>Turned it from a single package into a monorepo, so all the packages share one set of tools</li>
-                <li>Made the components work under a strict Content Security Policy, with tests that guard it</li>
-                <li>Now building its next set of blocks, which don’t need Ant Design: an error page, a stat card with a tooltip that works by mouse and keyboard, and the design of a filter bar</li>
-              </ul>
-            </details>
-          </div>
+          </header>
+          <p>Three ad tech platforms each had their own copy of the same navigation, sign-in pages and colours. I started the library that replaces them, and now co-develop it with a small team.</p>
+          <ul class="pts">
+            <li>Built 4 complete sign-in pages: login, forgot password, set password and verify email</li>
+            <li>Built the first token package: one typed source that feeds both Ant Design and Tailwind</li>
+            <li>Turned it into a monorepo, so all the packages share one set of tools</li>
+          </ul>
+          <p class="stack">React · TypeScript · Ant Design · Tailwind CSS · Bun · tsup · Storybook · GitLab CI</p>
         </article>
-        <article>
-          <div>
+        <article class="half">
+          <header>
             <h3>NetCapital <span>invoice financing, in-house at Azerion</span></h3>
+            <p class="result"><b>2</b> junior developers led</p>
             <p class="when">Software Engineer L-1, Vivasoft · Aug 2025 – Mar 2026</p>
-            <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
-            <p class="stack">Next.js 15 · TypeScript · RTK Query · NextAuth.js · Keycloak · Highcharts · shadcn/ui</p>
-          </div>
-          <div>
-            <ul class="pts">
-              <li>Led the front-end team of 2 junior developers from Sep 2025: code review, mentoring and deployments</li>
-              <li>Built the financing-order lifecycle, application approval, multi-account management and settlement workflows</li>
-              <li>Turned double-entry accounting, fee structures and product configuration into type-safe interfaces for factoring, loans and trade finance</li>
-            </ul>
-            <details class="more">
-              <summary>More details<span class="sr"> about NetCapital</span></summary>
-              <ul class="pts">
-                <li>Connected the interface to an AI model pipeline that shows predictions on real-time data</li>
-                <li>Built onboarding, role assignment and user management for merchants, buyers and financing providers</li>
-                <li>Built reusable geospatial visualisation modules</li>
-              </ul>
-            </details>
-          </div>
+          </header>
+          <p>A multi-tenant platform where merchants, buyers and financing providers share one system, but each sees only their own data and steps.</p>
+          <ul class="pts">
+            <li>Built the financing-order lifecycle, application approval and settlement workflows</li>
+            <li>Turned double-entry accounting and fee structures into type-safe interfaces</li>
+            <li>Built onboarding, role assignment and user management</li>
+          </ul>
+          <p class="stack">Next.js 15 · TypeScript · RTK Query · NextAuth.js · Keycloak · Highcharts · shadcn/ui</p>
         </article>
       </div>
     </section>
