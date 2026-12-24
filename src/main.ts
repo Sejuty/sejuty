@@ -1,4 +1,3 @@
-import './styles.css'
 import './theme'
 import { initMap } from './map'
 import { initScroll } from './scroll'

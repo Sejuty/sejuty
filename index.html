@@ -14,6 +14,9 @@
       document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     })()
   </script>
+  <!-- switching between the academic and industry pages cross-fades: the old page stays up until the new one is ready.
+       Both pages need this, and inline: from a stylesheet the browser sometimes read it too late and skipped the fade -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nishat Tafannum — Machine Learning Researcher">
   <meta property="og:description" content="Nishat Tafannum researches reliable machine learning: how models behave when data is damaged, biased or unlike their training data, with a focus on fairness, model selection and Bangla. Publications, projects and CV.">
@@ -28,6 +31,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+  <!-- linked here, not imported in the script: a linked stylesheet holds back the first paint, so switching pages never flashes an unstyled page -->
+  <link rel="stylesheet" href="/src/academic.css">
   <script type="module" src="/src/academic.ts"></script>
 </head>
 <body>

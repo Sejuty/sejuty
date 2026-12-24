@@ -16,6 +16,9 @@
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('can-unroll')
     })()
   </script>
+  <!-- switching between the academic and industry pages cross-fades: the old page stays up until the new one is ready.
+       Both pages need this, and inline: from a stylesheet the browser sometimes read it too late and skipped the fade -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nishat Tafannum — Front-End Engineer">
   <meta property="og:description" content="Front-end engineer building design systems and React applications for ad tech and fintech clients.">
@@ -32,6 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Felipa&display=swap">
   <!-- digits only: Fell's 0 and 1 look like the letters o and I, which made the email address easy to misread -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&text=0123456789&display=swap">
+  <!-- linked here, not imported in the script: a linked stylesheet holds back the first paint, so switching pages never flashes an unstyled page -->
+  <link rel="stylesheet" href="/src/styles.css">
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
