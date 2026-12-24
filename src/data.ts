@@ -54,7 +54,7 @@ export const TRACKS: Track[] = [
   { id: 'eng', label: 'Engineering', kind: 'eng', from: 2023.08, to: null, branch: { from: 'edu', label: 'first job' } },
   { id: 'edu', label: 'Education', kind: 'edu', from: 2019.0, to: 2024.0, span: 'bsc' },
   { id: 'bias', label: 'Bias & fairness', kind: 'research', from: 2024.0, to: null, branch: { from: 'edu', label: 'thesis' } },
-  { id: 'multi', label: 'Vision', kind: 'research', from: 2025.95, to: null },
+  { id: 'multi', label: 'Vision', kind: 'research', from: 2026.2, to: null },
   { id: 'auth', label: 'Authorship', kind: 'research', from: 2026.6, to: null },
 ]
 
@@ -78,7 +78,7 @@ export const SPANS: PathSpan[] = [
 ]
 
 export const NODES: PathNode[] = [
-  { id: 'klikit', track: 'eng', year: 2023.3, within: 'assoc', label: 'Klikit', when: 'Project · Vivasoft (Associate SE) · 2023',
+  { id: 'klikit', track: 'eng', year: 2023.3, within: 'assoc', label: 'Klikit', when: 'Project · Vivasoft (Associate SE) · Feb–Jul 2023',
     text: 'A restaurant management platform, where I built the Menu v2 feature.',
     pts: ['Built an interactive view of a restaurant’s service time slots',
       'Used service workers to keep it fast across devices'] },
@@ -143,7 +143,7 @@ export const NODES: PathNode[] = [
       'Aims to separate legitimate personalization from stereotyped bias in the generated stories',
       'Built the human reference: a corpus of Bangla children’s stories (chotoder golpo), extracted with OCR from PDF books',
       'Builds on the bias work begun with WoNBias'] },
-  { id: 'meme', track: 'multi', year: 2026.1, label: 'Meme clustering', short: 'Memes', when: 'Research · Multimodal · Submitted to a conference',
+  { id: 'meme', track: 'multi', year: 2026.54, label: 'Meme clustering', short: 'Memes', when: 'Research · Vision · Jul 2026 · Submitted to a conference',
     text: 'An unsupervised method that groups memes by meaning, combining what an image shows with the text in and about it.',
     pts: ['Clustered 22,842 memes by fusing CLIP image features, generated captions and OCR-extracted text, then tested with K-Means and HDBSCAN',
       'Adding captions raised the K-Means silhouette score from 0.387 to 0.621, the strongest single improvement',
@@ -153,7 +153,7 @@ export const NODES: PathNode[] = [
     pts: ['CLIP embeddings match the real styles far better than raw pixels (ARI 0.189 against 0.019)',
       'Most mixed clusters group paintings by subject or medium rather than by movement',
       'The app guesses an uploaded picture’s subject and style from its 15 nearest paintings: right first time for 81% and 58% in leave-one-out tests'] },
-  { id: 'torn', track: 'multi', year: 2026.88, label: 'Torn Bangla Letters', short: 'Torn letters', when: 'Research · Vision · Apr–Dec 2026',
+  { id: 'torn', track: 'multi', year: 2026.29, label: 'Torn Bangla Letters', short: 'Torn letters', when: 'Research · Vision · Apr–Dec 2026',
     text: 'Recognising handwritten Bangla letters from torn pieces of paper, without putting the pieces back together.',
     pts: ['A model that reads all the pieces together is right 94.7, 93.7 and 92.3% of the time on 2, 3 and 4 pieces, against 95.8% on whole letters',
       'That matches perfect reassembly; a model trained only on whole letters drops to 31.6% on one of two pieces',
