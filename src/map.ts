@@ -282,6 +282,15 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
         if (vertical) b.y = Math.max(b.y, a.y + (a.lines === 2 || b.lines === 2 ? MIN_GAP_V2 : MIN_GAP_V))
         else b.x = Math.max(b.x, a.x + MIN_GAP_H)
       }
+      // nudging must not carry past work over the "today" line, so push it back from there, last stop first
+      const year = todayYear(), axis = vertical ? 'y' : 'x'
+      let limit = along(year) - R - 4
+      const past = lane.filter(n => n.year <= year).reverse()
+      for (const [i, n] of past.entries()) {
+        if (n[axis] <= limit) break
+        n[axis] = limit
+        limit -= !vertical ? MIN_GAP_H : n.lines === 2 || past[i + 1]?.lines === 2 ? MIN_GAP_V2 : MIN_GAP_V
+      }
     }
   }
 
@@ -325,18 +334,20 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       const t = el('text', { class: cls }); t.textContent = label; attrs(t, a); return t
     }
     const by = H - AXIS_H + 5 // the scale bar's top edge (wide screens)
+    const now = along(todayYear())
     for (const y of TICKS) {
       const p = along(y), g = el('g', { class: 'tick' })
-      if (vertical) g.append(el('line', { x1: 0, x2: W, y1: f(p), y2: f(p) }), text('', String(y), { x: W - 4, y: p - 5, 'text-anchor': 'end' }))
+      // on phones the year labels and "today" share the right edge: a year too close to today keeps its line only
+      if (vertical && p - now > -18 && p - now < 34) g.append(el('line', { x1: 0, x2: W, y1: f(p), y2: f(p) }))
+      else if (vertical) g.append(el('line', { x1: 0, x2: W, y1: f(p), y2: f(p) }), text('', String(y), { x: W - 4, y: p - 5, 'text-anchor': 'end' }))
       else g.append(el('line', { x1: f(p), x2: f(p), y1: 8, y2: by - 2 }))
       gAxis.append(g)
     }
     gAxis.append(text('tick break', '≈', vertical ? { x: W - 4, y: along(AXIS_BREAK) - 5, 'text-anchor': 'end' } : { x: along(AXIS_BREAK), y: by - 6, 'text-anchor': 'middle' }))
 
     // today: a faint line across the map where every trail turns into the road ahead
-    const now = along(Math.min(todayYear(), AXIS[AXIS.length - 1][0]))
     const today = el('g', { class: 'today' })
-    if (vertical) today.append(el('line', { x1: 0, x2: W, y1: f(now), y2: f(now) }), text('', 'today', { x: W - 4, y: now - 5, 'text-anchor': 'end' }))
+    if (vertical) today.append(el('line', { x1: 0, x2: W, y1: f(now), y2: f(now) }), text('', 'today', { x: W - 4, y: now + 14, 'text-anchor': 'end' }))
     else today.append(el('line', { x1: f(now), x2: f(now), y1: 22, y2: f(by - 2) }), text('', 'today', { x: now, y: 15, 'text-anchor': 'middle' }))
     gAxis.append(today)
 

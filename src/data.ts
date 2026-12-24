@@ -52,16 +52,16 @@ export interface PathNode extends Detail {
 /** Listed top to bottom as they appear on wide screens. */
 export const TRACKS: Track[] = [
   { id: 'eng', label: 'Engineering', kind: 'eng', from: 2023.08, to: null, branch: { from: 'edu', label: 'first job' } },
-  { id: 'edu', label: 'Education', kind: 'edu', from: 2018.6, to: 2024.0, span: 'bsc' },
+  { id: 'edu', label: 'Education', kind: 'edu', from: 2019.0, to: 2024.0, span: 'bsc' },
   { id: 'bias', label: 'Bias & fairness', kind: 'research', from: 2024.0, to: null, branch: { from: 'edu', label: 'thesis' } },
-  { id: 'multi', label: 'Multimodal', kind: 'research', from: 2025.95, to: null },
-  { id: 'auth', label: 'Authorship', kind: 'research', from: 2026.3, to: null },
+  { id: 'multi', label: 'Vision', kind: 'research', from: 2025.95, to: null },
+  { id: 'auth', label: 'Authorship', kind: 'research', from: 2026.6, to: null },
 ]
 
 export const SPANS: PathSpan[] = [
-  { id: 'bsc', kind: 'edu', from: 2018.6, to: 2024.0, label: 'B.Sc., Software Engineering', short: 'B.Sc., SUST', when: 'Education · SUST · 2018–2024',
+  { id: 'bsc', kind: 'edu', from: 2019.0, to: 2024.0, label: 'B.Sc., Software Engineering', short: 'B.Sc., SUST', when: 'Education · SUST · 2019–2024',
     text: 'Undergraduate degree at Shahjalal University of Science and Technology (session 2018–22, completed in 2024 after COVID-19 closures).',
-    pts: ['Graduated with a CGPA of 3.77 out of 4.00',
+    pts: ['Graduated with a CGPA of 3.77 out of 4.00, one of 3 students out of 51 with grade A',
       'Coursework in machine learning, artificial intelligence, data science, statistics and probability, calculus, and linear and abstract algebra',
       'Undergraduate thesis on gender bias detection in Bengali text, which became the WoNBias dataset'] },
   { id: 'assoc', kind: 'role', from: 2023.08, to: 2023.55, label: 'Associate SE', when: 'Role · Vivasoft · Feb–Jul 2023',
@@ -69,14 +69,11 @@ export const SPANS: PathSpan[] = [
     pts: ['Built reusable React UI components that made up about 60% of a platform’s shared component library',
       'Built the Menu v2 feature for Klikit, a restaurant management platform',
       'Left the role to complete the final year of my B.Sc.'] },
-  { id: 'l1', kind: 'role', from: 2024.17, to: 2026.17, label: 'Software Engineer L-1, Vivasoft', short: 'SE L-1, Vivasoft', when: 'Role · Vivasoft · Mar 2024–Feb 2026',
-    text: 'Front-end engineer delivering React, Next.js and TypeScript applications to international ad tech and fintech clients in a fully remote setting.',
-    pts: ['Built role-based access control, multi-step workflows and interactive data visualizations; improved component rendering performance by 25%',
-      'Delivered projects from HR and office tools to call analytics and invoice financing',
-      'Led NetCapital’s front-end team of 2 junior developers from Sep 2025'] },
-  { id: 'l2', kind: 'role', from: 2026.17, to: null, label: 'Software Engineer L-2', short: 'SE L-2', when: 'Role · Vivasoft · Mar 2026–present',
-    text: 'Promoted after two years as L-1. I lead front-end work for Azerion’s ad tech platforms, fully remote.',
+  { id: 'l1', kind: 'role', from: 2024.17, to: null, label: 'Software Engineer L-1, Vivasoft', short: 'SE L-1, Vivasoft', when: 'Role · Vivasoft · Mar 2024–present',
+    text: 'Front-end engineer delivering React, Next.js and TypeScript applications to international ad tech and fintech clients, fully remote. I now lead front-end work for Azerion’s ad tech platforms.',
     pts: ['Lead shared component libraries, design systems and build-tool migrations across client projects',
+      'Built role-based access control, multi-step workflows and interactive data visualizations; improved component rendering performance by 25%',
+      'Led NetCapital’s front-end team of 2 junior developers from Sep 2025',
       'Review code, mentor junior developers, and work directly with client teams on requirements and delivery'] },
 ]
 
@@ -124,11 +121,17 @@ export const NODES: PathNode[] = [
     pts: ['Built the financing order lifecycle, application approval, multi-account management and settlement workflows on double-entry accounting',
       'Connected the interface to an AI model pipeline that renders predictive outputs on real-time data, and built reusable geospatial visualization modules',
       'Led code reviews, technical mentoring and deployment management for the team'] },
-  { id: 'imp', track: 'eng', year: 2026.25, within: 'l2', label: 'Improve Digital', when: 'Project · Vivasoft (SE L-2) · Apr 2026–present',
+  { id: 'imp', track: 'eng', year: 2026.25, within: 'l1', label: 'Improve Digital', when: 'Project · Vivasoft (SE L-1) · Apr 2026–present',
     text: 'Leading the front-end modernization of an ad tech platform’s Console, Publisher and Marketplace products.',
     pts: ['Migrated Webpack to Vite and npm to Bun, cutting build time by 75%, and moved styling from Bootstrap to a prefixed Tailwind system across 2 platforms',
       'Authored 49 shared React building blocks, including a data table that replaced jQuery DataTables in 15+ modules, and started a component library now shared by 3 platforms',
-      'Built a design system whose tokens enforce themselves in code, checked by 13 automated accessibility and style tests'] },
+      'Built a design system whose tokens enforce themselves in code, checked by 13 automated accessibility and style tests',
+      'Made the Console and the shared library work under a strict Content Security Policy, and added a browser performance check to merge requests'] },
+  { id: 'queslog', track: 'eng', year: 2026.93, minor: true, label: 'ques-log', when: 'Personal project · Dec 2026',
+    text: 'A Claude Code plugin that frames your own questions in long sessions, lists them, and jumps back to any of them.',
+    pts: ['Published under the MIT licence and installable from its own marketplace',
+      'Strips terminal control characters from messages; 10 stress tests feed it hostile input',
+      'Built with TypeScript'] },
   { id: 'wonbias', track: 'bias', year: 2025.3, label: 'WoNBias', when: 'Research · Bias & fairness · Published at GeBNLP 2025 (co-located with ACL 2025)',
     text: 'A dataset for classifying bias and prejudice against women in Bengali text, which grew out of my undergraduate thesis.',
     pts: ['Began as a thesis on gender bias detection with a fine-tuned BanglaBERT model; my team built the first 11,000+ entries',
@@ -145,11 +148,26 @@ export const NODES: PathNode[] = [
     pts: ['Clustered 22,842 memes by fusing CLIP image features, generated captions and OCR-extracted text, then tested with K-Means and HDBSCAN',
       'Adding captions raised the K-Means silhouette score from 0.387 to 0.621, the strongest single improvement',
       'Weight experiments showed fusion helps only when balanced: too much OCR weight made the HDBSCAN clusters collapse'] },
-  { id: 'hc3', track: 'auth', year: 2026.4, label: 'Human vs AI text', short: 'Human vs AI', when: 'Research · Authorship · 2026',
-    text: 'A framework for choosing an AI-text detector by accuracy, deployment cost and explanation quality together.',
-    pts: ['Compared Logistic Regression, Linear SVM, XGBoost and DistilBERT on HC3; DistilBERT was most accurate at 98.17%, but 55× slower and 285× larger than the smallest model',
-      'TOPSIS and fuzzy TOPSIS both ranked Linear SVM first, and the ranking held across every quality/cost weighting',
-      'Found and removed a label leak in the corpus, and tested LIME explanations for faithfulness and stability; the most confident model gave the least stable ones'] },
+  { id: 'artwork', track: 'multi', year: 2026.85, minor: true, label: 'Artwork Style Explorer', short: 'Artwork styles', when: 'Project · Vision · Nov 2026',
+    text: 'Can a model rediscover art movements without being told? Clusters about 10,000 WikiArt paintings, with a live app to explore the result.',
+    pts: ['CLIP embeddings match the real styles far better than raw pixels (ARI 0.189 against 0.019)',
+      'Most mixed clusters group paintings by subject or medium rather than by movement',
+      'The app guesses an uploaded picture’s subject and style from its 15 nearest paintings: right first time for 81% and 58% in leave-one-out tests'] },
+  { id: 'torn', track: 'multi', year: 2026.88, label: 'Torn Bangla Letters', short: 'Torn letters', when: 'Research · Vision · Apr–Dec 2026',
+    text: 'Recognising handwritten Bangla letters from torn pieces of paper, without putting the pieces back together.',
+    pts: ['A model that reads all the pieces together is right 94.7, 93.7 and 92.3% of the time on 2, 3 and 4 pieces, against 95.8% on whole letters',
+      'That matches perfect reassembly; a model trained only on whole letters drops to 31.6% on one of two pieces',
+      'Limits: the tears are simulated, with one training seed and one dataset; no real torn paper has been tested yet'] },
+  { id: 'medrank', track: 'multi', year: 2026.95, label: 'med_rank', when: 'Research · Vision · Dec 2026–present',
+    text: 'Accurate, but for whom? Choosing a chest X-ray model that spots fluid around the lung, by more than its accuracy. Not for clinical use.',
+    pts: ['Trained and compared models on NIH ChestX-ray14 (112,120 images, 30,805 patients), with no patient in both training and test',
+      'A hard safety rule on the worst-served group runs before any ranking, so a cheap model can’t make up for missed diagnoses',
+      'ResNet-18 was chosen over ResNet-50 despite a slightly lower test AUROC (0.808 against 0.816): it is better calibrated and about 3× faster'] },
+  { id: 'accused', track: 'auth', year: 2026.65, label: 'Accused by Default', short: 'Accused', when: 'Research · Authorship · Aug–Dec 2026',
+    text: 'Choosing an AI-text detector when false accusations, cost and explanations matter, not only accuracy.',
+    pts: ['Compared Logistic Regression, Linear SVM, XGBoost and DistilBERT on 3,000 texts from the RAID benchmark; at the default threshold DistilBERT caught 98.3% of AI texts but falsely accused 18.0% of human authors',
+      'TOPSIS and fuzzy TOPSIS, two ways of ranking options on several criteria at once, both chose Logistic Regression over 7 criteria and put DistilBERT last',
+      'On a kind of writing left out of training, detectors falsely accused up to 77% of human texts; refitting the threshold on 20 human texts brought each to about 5%'] },
   { id: 'choto', track: 'auth', year: 2026.85, label: 'Chotogolpo: AI vs human', short: 'Chotogolpo', when: 'Research · Authorship · Ongoing',
     text: 'Telling AI-written Bangla short stories (chotogolpo) apart from human-written ones.',
     pts: ['Uses stylometric methods to find writing patterns that set LLM-generated stories apart from human ones',
@@ -158,10 +176,11 @@ export const NODES: PathNode[] = [
 ]
 
 /**
- * The time axis is not linear: each knot is [year, distance along the axis]. The quiet years 2018–2022 are
- * squeezed together (shown with a ≈ break); 2024, with the most engineering stops, gets the most room, then 2026,
- * the busiest research year.
+ * The time axis is not linear: each knot is [year, distance along the axis]. The quiet years 2019–2022 are
+ * squeezed together (shown with a ≈ break); 2024, with the most engineering stops, and 2026, the busiest research
+ * year, get the most room. The last knot must stay ahead of today, or the "today" line sticks to the map's edge:
+ * add a year here (and to TICKS) before it runs out.
  */
-export const AXIS: [number, number][] = [[2017.9, 0], [2023, 0.6], [2024, 1.35], [2025, 3.0], [2026, 4.2], [2027.1, 5.5]]
+export const AXIS: [number, number][] = [[2018.4, 0], [2023, 0.6], [2024, 1.3], [2025, 2.85], [2026, 3.85], [2027, 5.6], [2028, 6.3]]
 export const AXIS_BREAK = 2021.4
-export const TICKS = [2018, 2023, 2024, 2025, 2026]
+export const TICKS = [2019, 2023, 2024, 2025, 2026, 2027]

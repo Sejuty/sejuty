@@ -381,6 +381,7 @@ section.sec h2 { font: 400 32px/1.1 var(--display); margin: 0 0 16px; }
 .work .when { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 .work .stack { font-size: 15px; font-style: italic; color: var(--ink-faint); }
 .lead { margin: 0 0 20px; color: var(--ink-soft); }
+section.sec h3.sub { font: 24px/1.15 var(--display); margin: 44px 0 14px; }
 .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .pubs li { padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; }
 .pubs .venue { font-style: italic; }

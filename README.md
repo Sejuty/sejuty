@@ -1,19 +1,20 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2b4c7e,100:6b8fc7&height=170&section=header&text=Nishat%20Tafannum&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Front-End%20Engineer%20%C2%B7%20Software%20Engineer%20L-2%20%40%20Vivasoft&descSize=16&descAlignY=58" alt="Nishat Tafannum, Front-End Engineer">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2b4c7e,100:6b8fc7&height=170&section=header&text=Nishat%20Tafannum&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Front-End%20Engineer%20%26%20Machine%20Learning%20Researcher&descSize=16&descAlignY=58" alt="Nishat Tafannum, Front-End Engineer and Machine Learning Researcher">
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=800&color=2B4C7E&center=true&vCenter=true&width=520&lines=React+%C2%B7+Next.js+%C2%B7+TypeScript;Design+systems+%26+component+libraries;AdTech+%C2%B7+FinTech+%C2%B7+B2B+SaaS;Researching+Bangla+NLP" alt="React · Next.js · TypeScript">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=800&color=2B4C7E&center=true&vCenter=true&width=520&lines=React+%C2%B7+Next.js+%C2%B7+TypeScript;Design+systems+%26+component+libraries;AdTech+%C2%B7+FinTech+%C2%B7+B2B+SaaS;Model+selection+%C2%B7+Fairness+%C2%B7+Bangla" alt="React · Next.js · TypeScript">
 </p>
 
 <p align="center">
   <a href="https://sejuty.github.io/sejuty/"><img src="https://img.shields.io/badge/Portfolio-2b4c7e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
   <a href="https://sejuty.github.io/sejuty/cv.pdf"><img src="https://img.shields.io/badge/Résumé-6b8fc7?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Résumé"></a>
   <a href="https://linkedin.com/in/nishat-tafannum"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:sejuty87@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://huggingface.co/author00"><img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
+  <a href="mailto:nishat.tafannum00@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I build fast, accessible web apps for international AdTech and FinTech teams, and lead the design systems and shared component libraries behind them. 3+ years, fully remote, based in Dhaka 🇧🇩.
+I build fast, accessible web apps for international AdTech and FinTech teams, and lead the design systems and shared component libraries behind them. 3+ years, fully remote, based in Dhaka 🇧🇩. I also research machine learning: choosing models by more than accuracy, fairness, and Bangla.
 
 ### 🛠️ Tech I work with
 
@@ -30,6 +31,9 @@ I build fast, accessible web apps for international AdTech and FinTech teams, an
   <img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/Bun-000000?style=flat&logo=bun&logoColor=white" alt="Bun">
   <img src="https://img.shields.io/badge/Webpack-8DD6F9?style=flat&logo=webpack&logoColor=black" alt="Webpack">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel">
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" alt="Git">
@@ -43,6 +47,13 @@ I build fast, accessible web apps for international AdTech and FinTech teams, an
 - 🎨 Design tokens with automated **WCAG AA** contrast tests
 - 💰 Frontend architecture for **NetCapital**, Azerion's invoice-financing platform
 - 📦 Published **[VivaKits](https://www.npmjs.com/package/vivakit)**, an accessible React component library on npm
+
+### 🔬 Research
+
+- **[Accused by Default](https://github.com/Sejuty/accused-by-default)**: the AI-text detector that caught 98.3% of AI texts falsely accused 18.0% of human authors; choosing by 7 criteria picks a simpler model
+- **[med_rank](https://github.com/Sejuty/med_rank)**: choosing a chest X-ray model with a safety rule first, then ranking (not for clinical use)
+- **[Torn Bangla Letters](https://github.com/Sejuty/torn-bangla-letters)**: reads letters from 2, 3 or 4 simulated torn pieces at 94.7, 93.7 and 92.3% accuracy
+- **[WoNBias](https://aclanthology.org/2025.gebnlp-1.10/)**: a dataset on bias against women in Bengali text, published at GeBNLP 2025
 
 🎓 B.Sc. in Software Engineering, SUST (2019 – 2024)
 
