@@ -256,7 +256,7 @@ figure.plate {
 #map .track-name { font-size: 14.5px; }
 #map :is(.span.role text, .track .note, .today text, .scale-cap, .tick text) { font-size: 14px; }
 #map :is(.incognita, .scale-year) { font-size: 15px; }
-#map { text-shadow: none; /* labels carry a paper-coloured halo the shadow would smudge */ display: block; width: calc(100% - 16px); margin: 0 8px; height: 450px; user-select: none; -webkit-user-select: none; }
+#map { text-shadow: none; /* labels carry a paper-coloured halo the shadow would smudge */ display: block; width: calc(100% - 16px); margin: 0 8px; height: 482px; user-select: none; -webkit-user-select: none; }
 aside.detail { border-top: 1px solid var(--hairline); box-shadow: inset 4px 0 0 var(--sepia); padding: 22px 24px 24px 28px; min-width: 0; scroll-margin-bottom: 16px; }
 aside.detail p.hint { margin: 0; font-style: italic; color: var(--ink-faint); }
 aside.detail .k { font: 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px; }

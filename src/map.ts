@@ -21,6 +21,7 @@ const ROW = 62 // distance between track rows
 const ROLE_RISE = 46 // role brackets sit this far above the engineering track (the top row)
 const ROLE_ROOM = 40 // the engineering row moves down this much to make room for them
 const ENG_GAP = 24 // extra room under engineering: its project labels, the "first job" note and the degree's label share it
+const RESEARCH_GAP = 16 // extra room between research rows, so labels under one don't touch labels above the next
 const AXIS_H = 30 // year labels along the bottom
 const MIN_GAP_H = 26 // stations on one track never get closer than this
 // phones
@@ -234,7 +235,7 @@ export function initMap(svg: SVGSVGElement, detail: HTMLElement, initialId?: str
       let y = TOP + ROLE_ROOM
       TRACKS.forEach((t, i) => {
         const prev = TRACKS[i - 1]
-        if (prev) y += ROW + (prev.kind === 'eng' ? ENG_GAP : 0) + (prev.kind !== 'research' && t.kind === 'research' ? 10 : 0)
+        if (prev) y += ROW + (prev.kind === 'eng' ? ENG_GAP : 0) + (t.kind === 'research' ? (prev.kind === 'research' ? RESEARCH_GAP : 10) : 0)
         tracks.get(t.id)!.cross = y
       })
       for (const n of nodes) setLabel(n, n.label, false)
